@@ -102,13 +102,8 @@
       outline: none;
     }
 
-    .filter-input::placeholder {
-      color: rgba(214, 252, 255, 0.55);
-    }
-
-    .filter-input:focus {
-      box-shadow: 0 0 0 2px rgba(56, 242, 255, 0.35);
-    }
+    .filter-input::placeholder { color: rgba(214, 252, 255, 0.55); }
+    .filter-input:focus { box-shadow: 0 0 0 2px rgba(56, 242, 255, 0.35); }
 
     .action-btn {
       font: inherit;
@@ -270,6 +265,39 @@
       display: block;
     }
 
+    /* Bouton discret de sortie du plein écran */
+    .exit-fs-btn {
+      display: none;
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 2147483647;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(12, 14, 20, 0.45);
+      color: rgba(255, 246, 229, 0.85);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      opacity: 0.55;
+      transition: opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .exit-fs-btn:hover {
+      opacity: 1;
+      background: rgba(12, 14, 20, 0.82);
+    }
+
+    body.is-fullscreen .exit-fs-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .screen-overlay {
       position: absolute;
       inset: 0;
@@ -286,7 +314,7 @@
       pointer-events: none;
     }
 
-    body.is-projecting .screen-overlay { opacity: 0; }
+    body.has-loaded-frame .screen-overlay { opacity: 0; }
 
     .screen-overlay strong {
       font-size: 1.15rem;
@@ -417,6 +445,10 @@
   </style>
 </head>
 <body>
+  <button id="exitFullscreenBtn" class="exit-fs-btn" type="button" title="Revenir au mode standard">
+    ✕ Standard
+  </button>
+
   <main class="lounge-shell">
     <header class="top-bar">
       <div class="brand-group">
@@ -440,7 +472,7 @@
           <div class="ambient-cone" aria-hidden="true"></div>
           <div class="screen-bezel">
             <div id="projectionFrame" class="projection-frame">
-              <video id="videoPlayer" class="projection-video" controls playsinline></video>
+              <video id="videoPlayer" class="projection-video" controls playsinline preload="metadata"></video>
               <div id="screenOverlay" class="screen-overlay">
                 <strong>Mur de projection prêt</strong>
                 <span>Sélectionnez une bobine vidéo pour illuminer le salon</span>
@@ -477,6 +509,7 @@
     const salonStageEl = document.getElementById("salonStage");
     const roomInteriorEl = document.getElementById("roomInterior");
     const projectionFrameEl = document.getElementById("projectionFrame");
+    const exitFullscreenBtn = document.getElementById("exitFullscreenBtn");
     const keypadEl = document.getElementById("videoKeypad");
     const emptyEl = document.getElementById("keypadEmpty");
     const filterInputEl = document.getElementById("filterInput");
@@ -523,15 +556,15 @@
 
         if (isCurrent && !isPaused) {
           pauseBtn.textContent = "⏸";
-          pauseBtn.title = "Mettre en pause";
+          pauseBtn.title = "Arrêter sur l'image (pause)";
           pauseBtn.classList.remove("is-paused");
-        } else if (isCurrent && isPaused && videoEl.currentTime > 0 && !videoEl.ended) {
+        } else if (isCurrent && isPaused && !videoEl.ended) {
           pauseBtn.textContent = "▶";
-          pauseBtn.title = "Reprendre la lecture";
+          pauseBtn.title = "Reprendre la projection";
           pauseBtn.classList.add("is-paused");
         } else {
           pauseBtn.textContent = "⏸";
-          pauseBtn.title = "Pause / Lecture";
+          pauseBtn.title = "Arrêter sur l'image (pause)";
           pauseBtn.classList.remove("is-paused");
         }
       });
@@ -549,6 +582,7 @@
       activeVideoIndex = index;
       nowPlayingEl.textContent = `Projection : ${video.file}`;
       document.body.classList.add("is-projecting");
+      document.body.classList.add("has-loaded-frame");
       videoEl.src = video.url || mediaUrl(video.file);
       videoEl.play().catch(() => {
         nowPlayingEl.textContent = `Fichier introuvable ou lecture bloquée : ${video.file}`;
@@ -569,16 +603,31 @@
       switchTimer = setTimeout(() => startVideo(video, index), 220);
     }
 
-    function togglePauseForVideo(index) {
+    function pauseAndKeepFrame(index) {
+      const video = filteredVideos[index];
+      if (!video) return;
+      clearTimeout(switchTimer);
+
       if (activeVideoIndex === index && videoEl.src) {
-        if (videoEl.paused) {
-          videoEl.play().catch(() => {});
-        } else {
+        if (!videoEl.paused) {
           videoEl.pause();
+          document.body.classList.remove("is-projecting");
+          nowPlayingEl.textContent = `Arrêt sur image : ${video.file}`;
+        } else {
+          document.body.classList.add("is-projecting");
+          document.body.classList.add("has-loaded-frame");
+          videoEl.play().catch(() => {});
+          nowPlayingEl.textContent = `Projection : ${video.file}`;
         }
         syncPauseButtons();
       } else {
-        playVideo(index);
+        activeVideoIndex = index;
+        document.body.classList.remove("is-projecting");
+        document.body.classList.add("has-loaded-frame");
+        videoEl.src = video.url || mediaUrl(video.file);
+        videoEl.currentTime = 0.01;
+        nowPlayingEl.textContent = `Image prête : ${video.file}`;
+        syncPauseButtons();
       }
     }
 
@@ -648,9 +697,9 @@
         pauseBtn.type = "button";
         pauseBtn.className = "pause-btn";
         pauseBtn.textContent = "⏸";
-        pauseBtn.title = "Pause / Lecture";
-        pauseBtn.setAttribute("aria-label", `Pause ou lecture pour ${video.title}`);
-        pauseBtn.addEventListener("click", () => togglePauseForVideo(index));
+        pauseBtn.title = "Arrêter sur l'image (pause)";
+        pauseBtn.setAttribute("aria-label", `Arrêter sur l'image pour ${video.title}`);
+        pauseBtn.addEventListener("click", () => pauseAndKeepFrame(index));
 
         card.appendChild(playBtn);
         card.appendChild(pauseBtn);
@@ -660,13 +709,18 @@
       syncPauseButtons();
     }
 
-    function toggleFullscreen() {
-      if (document.fullscreenElement) {
-        document.exitFullscreen().catch(() => {});
-      } else if (projectionFrameEl.requestFullscreen) {
+    function enterFullscreen() {
+      if (document.fullscreenElement) return;
+      if (projectionFrameEl.requestFullscreen) {
         projectionFrameEl.requestFullscreen().catch(() => {});
       } else if (videoEl.webkitEnterFullscreen) {
         videoEl.webkitEnterFullscreen();
+      }
+    }
+
+    function exitFullscreen() {
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
       }
     }
 
@@ -689,10 +743,17 @@
     });
 
     document.addEventListener("fullscreenchange", () => {
-      fullscreenBtn.textContent = document.fullscreenElement ? "Quitter plein écran" : "Plein écran";
+      const isFs = Boolean(document.fullscreenElement);
+      document.body.classList.toggle("is-fullscreen", isFs);
+      fullscreenBtn.textContent = isFs ? "Quitter plein écran" : "Plein écran";
     });
 
-    fullscreenBtn.addEventListener("click", toggleFullscreen);
+    fullscreenBtn.addEventListener("click", () => {
+      if (document.fullscreenElement) exitFullscreen();
+      else enterFullscreen();
+    });
+
+    exitFullscreenBtn.addEventListener("click", exitFullscreen);
 
     filterInputEl.addEventListener("input", (e) => {
       currentFilter = e.target.value;
@@ -722,10 +783,16 @@
     videoEl.addEventListener("ended", stopAndReset);
     videoEl.addEventListener("play", () => {
       document.body.classList.add("is-projecting");
+      document.body.classList.add("has-loaded-frame");
       syncPauseButtons();
     });
     videoEl.addEventListener("pause", () => {
-      if (!videoEl.ended) document.body.classList.remove("is-projecting");
+      if (!videoEl.ended) {
+        document.body.classList.remove("is-projecting");
+        if (activeVideoIndex !== -1 && videoEl.src) {
+          nowPlayingEl.textContent = `Arrêt sur image : ${filteredVideos[activeVideoIndex]?.file || ""}`;
+        }
+      }
       syncPauseButtons();
     });
     window.addEventListener("resize", notifyParentHeight);
