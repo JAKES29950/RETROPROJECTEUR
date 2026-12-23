@@ -50,8 +50,8 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 10px 20px;
+      gap: 10px;
+      padding: 10px 18px;
       border-radius: 999px;
       background: linear-gradient(180deg, #3c4654 0%, #192029 100%);
       border: 2px solid rgba(255, 255, 255, 0.65);
@@ -76,25 +76,41 @@
 
     .brand {
       font-weight: 900;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       color: var(--brass-bright);
     }
 
-    .controls-right { display: flex; align-items: center; gap: 8px; }
-
-    .filter-badge {
-      font-size: 0.8rem;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(56, 242, 255, 0.14);
-      border: 1px solid var(--cyan-glow);
-      color: #d6fcff;
-      font-weight: 700;
+    .controls-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
-    .reset-btn {
+    .filter-input {
+      width: 165px;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--cyan-glow);
+      background: rgba(12, 18, 28, 0.85);
+      color: #d6fcff;
+      outline: none;
+    }
+
+    .filter-input::placeholder {
+      color: rgba(214, 252, 255, 0.55);
+    }
+
+    .filter-input:focus {
+      box-shadow: 0 0 0 2px rgba(56, 242, 255, 0.35);
+    }
+
+    .action-btn {
       font: inherit;
       font-size: 0.78rem;
       font-weight: 700;
@@ -104,7 +120,10 @@
       background: linear-gradient(180deg, #4b3822 0%, #261b10 100%);
       color: var(--brass-bright);
       cursor: pointer;
+      white-space: nowrap;
     }
+
+    .action-btn:hover { filter: brightness(1.15); }
 
     /* === SALON EN PROFONDEUR 3D === */
     .salon-stage {
@@ -118,11 +137,9 @@
       perspective: 1200px;
     }
 
-    /* Plafond incliné avec corniche LED */
     .ceiling-depth {
-      height: 36px;
-      background:
-        linear-gradient(180deg, #06070a 0%, #1c2230 65%, #2f384a 100%);
+      height: 34px;
+      background: linear-gradient(180deg, #06070a 0%, #1c2230 65%, #2f384a 100%);
       transform: rotateX(-24deg);
       transform-origin: top center;
       position: relative;
@@ -153,7 +170,6 @@
         linear-gradient(180deg, #111521 0%, #18141d 72%, #0e0b0d 100%);
     }
 
-    /* Murs latéraux fuyants + rideaux */
     .side-wall {
       position: relative;
       overflow: hidden;
@@ -163,26 +179,22 @@
 
     .side-wall.left {
       transform: skewY(6deg) translateX(calc(var(--px) * -0.25));
-      background:
-        repeating-linear-gradient(90deg, #240a12 0px, #58182b 10px, #1c070e 20px, #722138 30px);
+      background: repeating-linear-gradient(90deg, #240a12 0px, #58182b 10px, #1c070e 20px, #722138 30px);
       border-right: 2px solid rgba(255, 211, 122, 0.18);
     }
 
     .side-wall.right {
       transform: skewY(-6deg) translateX(calc(var(--px) * 0.25));
-      background:
-        repeating-linear-gradient(90deg, #240a12 0px, #58182b 10px, #1c070e 20px, #722138 30px);
+      background: repeating-linear-gradient(90deg, #240a12 0px, #58182b 10px, #1c070e 20px, #722138 30px);
       border-left: 2px solid rgba(255, 211, 122, 0.18);
     }
 
-    /* Mur blanc en retrait avec relief */
     .feature-wall {
       position: relative;
       margin: 0 12px;
       padding: 20px;
       border-radius: 14px;
-      background:
-        radial-gradient(circle at 50% 46%, #ffffff 0%, #efe9dc 56%, #c8beac 100%);
+      background: radial-gradient(circle at 50% 46%, #ffffff 0%, #efe9dc 56%, #c8beac 100%);
       box-shadow:
         inset 0 0 55px rgba(20, 14, 10, 0.32),
         0 26px 50px rgba(0, 0, 0, 0.8);
@@ -203,7 +215,6 @@
 
     body.is-projecting .feature-wall::before { opacity: 0; }
 
-    /* Cône de lumière ambiant sur le mur */
     .ambient-cone {
       position: absolute;
       inset: -12px;
@@ -285,7 +296,6 @@
 
     .screen-overlay span { font-size: 0.9rem; color: #5c4e42; }
 
-    /* Plinthe + parquet fuyant */
     .baseboard {
       height: 14px;
       background: linear-gradient(180deg, #5a3c29 0%, #26160e 100%);
@@ -293,7 +303,7 @@
     }
 
     .floor-depth {
-      height: 34px;
+      height: 32px;
       background:
         repeating-linear-gradient(90deg, #24150f 0px, #372117 52px, #190e09 54px),
         linear-gradient(180deg, rgba(255, 224, 160, 0.16), rgba(0, 0, 0, 0.78));
@@ -303,14 +313,14 @@
     }
 
     .status-line {
-      padding: 6px 14px 14px;
+      padding: 6px 14px 12px;
       font-size: 0.88rem;
       color: #ffe9c4;
       text-align: center;
       background: #0d0b0e;
     }
 
-    /* === PAVÉ DE BOBINES === */
+    /* === PAVÉ DE BOBINES AVEC BOUTON PAUSE PAR VIDÉO === */
     .keypad-panel {
       padding: 14px;
       border-radius: 20px;
@@ -320,11 +330,19 @@
 
     .keypad-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
       gap: 10px;
     }
 
+    .key-card {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+    }
+
     .key-btn {
+      flex: 1 1 auto;
+      min-width: 0;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -365,6 +383,25 @@
       font-weight: 700;
     }
 
+    .pause-btn {
+      flex: 0 0 42px;
+      border: 2px solid #d9a441;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #2d3644 0%, #161b22 100%);
+      color: var(--brass-bright);
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #0e1217, 0 6px 12px rgba(0, 0, 0, 0.4);
+      transition: transform 0.08s ease, filter 0.15s ease;
+    }
+
+    .pause-btn:hover { filter: brightness(1.18); }
+    .pause-btn.is-paused {
+      border-color: var(--cyan-glow);
+      color: var(--cyan-glow);
+    }
+
     .keypad-empty {
       margin: 0;
       font-size: 0.9rem;
@@ -375,6 +412,7 @@
     @media (max-width: 640px) {
       .room-interior { grid-template-columns: 20px 1fr 20px; }
       .feature-wall { margin: 0 6px; padding: 10px; }
+      .filter-input { width: 130px; }
     }
   </style>
 </head>
@@ -386,8 +424,9 @@
         <div class="brand">Ciné-Projecteur 60</div>
       </div>
       <div class="controls-right">
-        <div id="filterBadge" class="filter-badge">Filtre : tous</div>
-        <button id="clearFilterBtn" class="reset-btn" type="button" hidden>Tout afficher</button>
+        <input id="filterInput" class="filter-input" type="search" placeholder="Filtre (ex: S01-)…" aria-label="Filtrer les vidéos" />
+        <button id="clearFilterBtn" class="action-btn" type="button" hidden>Tout afficher</button>
+        <button id="fullscreenBtn" class="action-btn" type="button">Plein écran</button>
       </div>
     </header>
 
@@ -400,7 +439,7 @@
         <div class="feature-wall">
           <div class="ambient-cone" aria-hidden="true"></div>
           <div class="screen-bezel">
-            <div class="projection-frame">
+            <div id="projectionFrame" class="projection-frame">
               <video id="videoPlayer" class="projection-video" controls playsinline></video>
               <div id="screenOverlay" class="screen-overlay">
                 <strong>Mur de projection prêt</strong>
@@ -437,17 +476,21 @@
 
     const salonStageEl = document.getElementById("salonStage");
     const roomInteriorEl = document.getElementById("roomInterior");
+    const projectionFrameEl = document.getElementById("projectionFrame");
     const keypadEl = document.getElementById("videoKeypad");
     const emptyEl = document.getElementById("keypadEmpty");
-    const filterBadgeEl = document.getElementById("filterBadge");
+    const filterInputEl = document.getElementById("filterInput");
     const clearFilterBtn = document.getElementById("clearFilterBtn");
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
     const nowPlayingEl = document.getElementById("nowPlaying");
     const videoEl = document.getElementById("videoPlayer");
 
     let activeRepo = REPO_CANDIDATES[0];
     let allVideos = [];
     let filteredVideos = [];
+    let activeVideoIndex = -1;
     let currentFilter = "";
+    let currentSource = "";
     let switchTimer = null;
 
     function buildCode(index) {
@@ -468,22 +511,42 @@
       return `https://${GITHUB_OWNER.toLowerCase()}.github.io/${encodeURIComponent(activeRepo)}/${encoded}`;
     }
 
-    function setActiveKey(index) {
-      keypadEl.querySelectorAll(".key-btn").forEach((btn, i) => {
-        const isActive = i === index;
-        btn.classList.toggle("is-active", isActive);
-        btn.setAttribute("aria-pressed", String(isActive));
+    function syncPauseButtons() {
+      keypadEl.querySelectorAll(".key-card").forEach((card, i) => {
+        const keyBtn = card.querySelector(".key-btn");
+        const pauseBtn = card.querySelector(".pause-btn");
+        const isCurrent = i === activeVideoIndex;
+        const isPaused = videoEl.paused;
+
+        keyBtn.classList.toggle("is-active", isCurrent);
+        keyBtn.setAttribute("aria-pressed", String(isCurrent));
+
+        if (isCurrent && !isPaused) {
+          pauseBtn.textContent = "⏸";
+          pauseBtn.title = "Mettre en pause";
+          pauseBtn.classList.remove("is-paused");
+        } else if (isCurrent && isPaused && videoEl.currentTime > 0 && !videoEl.ended) {
+          pauseBtn.textContent = "▶";
+          pauseBtn.title = "Reprendre la lecture";
+          pauseBtn.classList.add("is-paused");
+        } else {
+          pauseBtn.textContent = "⏸";
+          pauseBtn.title = "Pause / Lecture";
+          pauseBtn.classList.remove("is-paused");
+        }
       });
     }
 
     function stopAndReset() {
       clearTimeout(switchTimer);
       document.body.classList.remove("is-projecting");
-      setActiveKey(-1);
+      activeVideoIndex = -1;
+      syncPauseButtons();
       nowPlayingEl.textContent = "Projection terminée.";
     }
 
-    function startVideo(video) {
+    function startVideo(video, index) {
+      activeVideoIndex = index;
       nowPlayingEl.textContent = `Projection : ${video.file}`;
       document.body.classList.add("is-projecting");
       videoEl.src = video.url || mediaUrl(video.file);
@@ -491,17 +554,32 @@
         nowPlayingEl.textContent = `Fichier introuvable ou lecture bloquée : ${video.file}`;
         document.body.classList.remove("is-projecting");
       });
+      syncPauseButtons();
     }
 
     function playVideo(index) {
       const video = filteredVideos[index];
       if (!video) return;
       clearTimeout(switchTimer);
-      setActiveKey(index);
+      activeVideoIndex = index;
+      syncPauseButtons();
       videoEl.pause();
       document.body.classList.remove("is-projecting");
       nowPlayingEl.textContent = `Chargement de la bobine : ${video.title}…`;
-      switchTimer = setTimeout(() => startVideo(video), 240);
+      switchTimer = setTimeout(() => startVideo(video, index), 220);
+    }
+
+    function togglePauseForVideo(index) {
+      if (activeVideoIndex === index && videoEl.src) {
+        if (videoEl.paused) {
+          videoEl.play().catch(() => {});
+        } else {
+          videoEl.pause();
+        }
+        syncPauseButtons();
+      } else {
+        playVideo(index);
+      }
     }
 
     async function loadRepoVideos() {
@@ -537,33 +615,59 @@
       return { videos: FALLBACK_VIDEOS, source: "secours" };
     }
 
-    function renderKeypad(source) {
-      const normFilter = currentFilter.replace(/^#/, "").toLowerCase();
+    function renderKeypad() {
+      const normFilter = currentFilter.replace(/^#/, "").trim().toLowerCase();
       filteredVideos = allVideos.filter((v) => {
         if (!normFilter) return true;
-        return v.file.toLowerCase().startsWith(normFilter) || v.title.toLowerCase().includes(normFilter);
+        return v.file.toLowerCase().includes(normFilter) || v.title.toLowerCase().includes(normFilter);
       });
 
-      filterBadgeEl.textContent = currentFilter ? `Filtre : ${currentFilter}` : "Filtre : tous";
-      clearFilterBtn.hidden = !currentFilter;
+      clearFilterBtn.hidden = !currentFilter.trim();
       emptyEl.hidden = filteredVideos.length > 0;
       keypadEl.innerHTML = "";
+      activeVideoIndex = -1;
 
       if (!filteredVideos.length) {
-        nowPlayingEl.textContent = "Aucune vidéo ne correspond au filtre actif. Cliquez sur « Tout afficher ».";
+        nowPlayingEl.textContent = "Aucune vidéo ne correspond au filtre saisi.";
       } else {
-        nowPlayingEl.textContent = `Source : ${source} — choisissez une bobine.`;
+        nowPlayingEl.textContent = `Source : ${currentSource} — choisissez une bobine.`;
       }
 
       filteredVideos.forEach((video, index) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "key-btn";
-        btn.setAttribute("aria-pressed", "false");
-        btn.innerHTML = `<span class="key-code">${video.code}</span><span class="key-title">${video.title}</span>`;
-        btn.addEventListener("click", () => playVideo(index));
-        keypadEl.appendChild(btn);
+        const card = document.createElement("div");
+        card.className = "key-card";
+
+        const playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.className = "key-btn";
+        playBtn.setAttribute("aria-pressed", "false");
+        playBtn.innerHTML = `<span class="key-code">${video.code}</span><span class="key-title">${video.title}</span>`;
+        playBtn.addEventListener("click", () => playVideo(index));
+
+        const pauseBtn = document.createElement("button");
+        pauseBtn.type = "button";
+        pauseBtn.className = "pause-btn";
+        pauseBtn.textContent = "⏸";
+        pauseBtn.title = "Pause / Lecture";
+        pauseBtn.setAttribute("aria-label", `Pause ou lecture pour ${video.title}`);
+        pauseBtn.addEventListener("click", () => togglePauseForVideo(index));
+
+        card.appendChild(playBtn);
+        card.appendChild(pauseBtn);
+        keypadEl.appendChild(card);
       });
+
+      syncPauseButtons();
+    }
+
+    function toggleFullscreen() {
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      } else if (projectionFrameEl.requestFullscreen) {
+        projectionFrameEl.requestFullscreen().catch(() => {});
+      } else if (videoEl.webkitEnterFullscreen) {
+        videoEl.webkitEnterFullscreen();
+      }
     }
 
     function notifyParentHeight() {
@@ -584,27 +688,45 @@
       roomInteriorEl.style.setProperty("--py", "0px");
     });
 
+    document.addEventListener("fullscreenchange", () => {
+      fullscreenBtn.textContent = document.fullscreenElement ? "Quitter plein écran" : "Plein écran";
+    });
+
+    fullscreenBtn.addEventListener("click", toggleFullscreen);
+
+    filterInputEl.addEventListener("input", (e) => {
+      currentFilter = e.target.value;
+      renderKeypad();
+      notifyParentHeight();
+    });
+
+    clearFilterBtn.addEventListener("click", () => {
+      currentFilter = "";
+      filterInputEl.value = "";
+      renderKeypad();
+      notifyParentHeight();
+    });
+
     async function init() {
       const params = new URLSearchParams(window.location.search);
       currentFilter = decodeURIComponent(params.get("filtre") || "");
+      filterInputEl.value = currentFilter;
 
       const { videos, source } = await loadRepoVideos();
       allVideos = videos;
-      renderKeypad(source);
-
-      clearFilterBtn.addEventListener("click", () => {
-        currentFilter = "";
-        renderKeypad(source);
-        notifyParentHeight();
-      });
-
+      currentSource = source;
+      renderKeypad();
       notifyParentHeight();
     }
 
     videoEl.addEventListener("ended", stopAndReset);
-    videoEl.addEventListener("play", () => document.body.classList.add("is-projecting"));
+    videoEl.addEventListener("play", () => {
+      document.body.classList.add("is-projecting");
+      syncPauseButtons();
+    });
     videoEl.addEventListener("pause", () => {
       if (!videoEl.ended) document.body.classList.remove("is-projecting");
+      syncPauseButtons();
     });
     window.addEventListener("resize", notifyParentHeight);
     init();
