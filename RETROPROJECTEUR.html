@@ -7,14 +7,10 @@
   <style>
     :root {
       --wood-dark: #1d120e;
-      --wood-mid: #3a231b;
       --brass: #d9a441;
       --brass-bright: #ffd37a;
-      --velvet-deep: #121829;
-      --velvet-mid: #1d2742;
       --cyan-glow: #38f2ff;
       --coral-glow: #ff6b57;
-      --wall-cream: #f6f1e7;
       --ink: #1e1714;
     }
 
@@ -37,11 +33,11 @@
 
     .lounge-shell {
       width: 100%;
-      max-width: 920px;
-      border-radius: 34px;
-      padding: 20px;
+      max-width: 960px;
+      border-radius: 32px;
+      padding: 18px;
       background:
-        linear-gradient(165deg, rgba(255, 211, 122, 0.22), transparent 35%),
+        linear-gradient(165deg, rgba(255, 211, 122, 0.2), transparent 35%),
         linear-gradient(180deg, #271b19 0%, #120e11 100%);
       border: 2px solid rgba(217, 164, 65, 0.55);
       box-shadow:
@@ -49,36 +45,27 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
-    /* Barre supérieure chromée & laiton */
     .top-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 20px;
+      padding: 10px 20px;
       border-radius: 999px;
-      background:
-        linear-gradient(180deg, #3c4654 0%, #192029 100%);
+      background: linear-gradient(180deg, #3c4654 0%, #192029 100%);
       border: 2px solid rgba(255, 255, 255, 0.65);
-      box-shadow:
-        0 8px 22px rgba(0, 0, 0, 0.55),
-        inset 0 2px 4px rgba(255, 255, 255, 0.35);
-      margin-bottom: 18px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      margin-bottom: 16px;
     }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand-group { display: flex; align-items: center; gap: 10px; }
 
     .lamp-dot {
       width: 12px;
       height: 12px;
       border-radius: 50%;
       background: #6b7280;
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
       transition: all 0.3s ease;
     }
 
@@ -91,16 +78,11 @@
       font-weight: 900;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--brass-bright);
-      text-shadow: 0 2px 12px rgba(255, 190, 59, 0.45);
     }
 
-    .controls-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .controls-right { display: flex; align-items: center; gap: 8px; }
 
     .filter-badge {
       font-size: 0.8rem;
@@ -124,106 +106,125 @@
       cursor: pointer;
     }
 
-    .reset-btn:hover { filter: brightness(1.15); }
-
-    /* === SALON 3D === */
+    /* === SALON EN PROFONDEUR 3D === */
     .salon-stage {
       position: relative;
       border-radius: 24px;
       overflow: hidden;
-      background: #0d0e14;
-      border: 2px solid rgba(217, 164, 65, 0.35);
-      box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.85);
-      margin-bottom: 18px;
+      background: #08090d;
+      border: 2px solid rgba(217, 164, 65, 0.38);
+      box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.9);
+      margin-bottom: 14px;
+      perspective: 1200px;
     }
 
-    /* Corniche plafond avec rétro-éclairage LED */
-    .ceiling-coving {
-      height: 22px;
-      background: linear-gradient(180deg, #090a0e 0%, #232736 75%, #374151 100%);
+    /* Plafond incliné avec corniche LED */
+    .ceiling-depth {
+      height: 36px;
+      background:
+        linear-gradient(180deg, #06070a 0%, #1c2230 65%, #2f384a 100%);
+      transform: rotateX(-24deg);
+      transform-origin: top center;
       position: relative;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.75);
     }
 
-    .ceiling-coving::after {
+    .ceiling-depth::after {
       content: "";
       position: absolute;
-      left: 6%;
-      right: 6%;
+      left: 8%;
+      right: 8%;
       bottom: 0;
       height: 3px;
-      background: linear-gradient(90deg, transparent, rgba(56, 242, 255, 0.55), rgba(255, 211, 122, 0.85), rgba(56, 242, 255, 0.55), transparent);
+      background: linear-gradient(90deg, transparent, rgba(56, 242, 255, 0.5), rgba(255, 211, 122, 0.9), rgba(56, 242, 255, 0.5), transparent);
       filter: blur(1px);
     }
 
     .room-interior {
+      --px: 0px;
+      --py: 0px;
       position: relative;
       display: grid;
-      grid-template-columns: 58px 1fr 58px;
+      grid-template-columns: 72px 1fr 72px;
       align-items: stretch;
-      padding: 24px 0 18px;
+      padding: 20px 0 22px;
       background:
-        radial-gradient(circle at 50% 42%, rgba(255, 232, 185, 0.16), transparent 62%),
-        linear-gradient(180deg, #171a26 0%, #1c1821 70%, #120e10 100%);
+        radial-gradient(ellipse at 50% 45%, rgba(255, 232, 185, 0.14), transparent 64%),
+        linear-gradient(180deg, #111521 0%, #18141d 72%, #0e0b0d 100%);
     }
 
-    /* Rideaux en velours 3D */
-    .curtain {
+    /* Murs latéraux fuyants + rideaux */
+    .side-wall {
       position: relative;
-      background:
-        repeating-linear-gradient(
-          90deg,
-          #2a0d16 0px,
-          #5c1b2e 9px,
-          #220911 18px,
-          #75243b 27px
-        );
-      box-shadow: inset -10px 0 18px rgba(0, 0, 0, 0.65), inset 10px 0 18px rgba(0, 0, 0, 0.65);
-      z-index: 4;
+      overflow: hidden;
+      z-index: 3;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85);
     }
 
-    .curtain.left { border-radius: 0 14px 18px 0; }
-    .curtain.right { border-radius: 14px 0 0 18px; }
+    .side-wall.left {
+      transform: skewY(6deg) translateX(calc(var(--px) * -0.25));
+      background:
+        repeating-linear-gradient(90deg, #240a12 0px, #58182b 10px, #1c070e 20px, #722138 30px);
+      border-right: 2px solid rgba(255, 211, 122, 0.18);
+    }
 
-    /* Mur blanc du salon avec relief */
+    .side-wall.right {
+      transform: skewY(-6deg) translateX(calc(var(--px) * 0.25));
+      background:
+        repeating-linear-gradient(90deg, #240a12 0px, #58182b 10px, #1c070e 20px, #722138 30px);
+      border-left: 2px solid rgba(255, 211, 122, 0.18);
+    }
+
+    /* Mur blanc en retrait avec relief */
     .feature-wall {
       position: relative;
-      margin: 0 14px;
+      margin: 0 12px;
       padding: 20px;
       border-radius: 14px;
       background:
-        radial-gradient(circle at 50% 45%, #ffffff 0%, #efe9dc 58%, #cfc5b4 100%);
+        radial-gradient(circle at 50% 46%, #ffffff 0%, #efe9dc 56%, #c8beac 100%);
       box-shadow:
-        inset 0 0 42px rgba(24, 18, 14, 0.24),
-        0 18px 36px rgba(0, 0, 0, 0.65);
-      transform: perspective(1100px) rotateX(1.5deg);
+        inset 0 0 55px rgba(20, 14, 10, 0.32),
+        0 26px 50px rgba(0, 0, 0, 0.8);
+      transform: translate3d(calc(var(--px) * 0.35), calc(var(--py) * 0.25), -20px) scale(0.985);
+      transition: transform 0.18s ease-out;
     }
 
-    /* Assombrissement ambiant quand le projecteur est au repos */
     .feature-wall::before {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: 14px;
-      background: rgba(12, 14, 24, 0.42);
+      background: rgba(10, 12, 20, 0.45);
       transition: opacity 0.45s ease;
       pointer-events: none;
       z-index: 2;
     }
 
-    body.is-projecting .feature-wall::before {
+    body.is-projecting .feature-wall::before { opacity: 0; }
+
+    /* Cône de lumière ambiant sur le mur */
+    .ambient-cone {
+      position: absolute;
+      inset: -12px;
+      border-radius: 18px;
+      background: radial-gradient(ellipse at 50% 50%, rgba(255, 238, 195, 0.38), transparent 70%);
       opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.5s ease;
     }
 
-    /* Cadre d'écran biseauté 3D */
+    body.is-projecting .ambient-cone { opacity: 1; }
+
     .screen-bezel {
       position: relative;
       z-index: 3;
-      padding: 10px;
+      padding: 11px;
       border-radius: 12px;
-      background: linear-gradient(145deg, #4b3528 0%, #1c130f 55%, #6b4d34 100%);
+      background: linear-gradient(145deg, #563d2d 0%, #1b120e 55%, #755438 100%);
       box-shadow:
-        0 16px 32px rgba(0, 0, 0, 0.35),
+        0 20px 36px rgba(0, 0, 0, 0.45),
         inset 0 1px 2px rgba(255, 224, 165, 0.55);
     }
 
@@ -240,8 +241,8 @@
 
     body.is-projecting .projection-frame {
       box-shadow:
-        0 0 38px rgba(255, 236, 190, 0.72),
-        0 0 90px rgba(255, 196, 105, 0.32);
+        0 0 42px rgba(255, 236, 190, 0.72),
+        0 0 96px rgba(255, 196, 105, 0.32);
       animation: filmFlicker 0.16s infinite alternate;
     }
 
@@ -268,8 +269,7 @@
       gap: 6px;
       padding: 18px;
       text-align: center;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(255, 250, 240, 0.96) 0%, rgba(226, 216, 198, 0.95) 100%);
+      background: radial-gradient(circle at 50% 45%, rgba(255, 250, 240, 0.96) 0%, rgba(226, 216, 198, 0.95) 100%);
       color: var(--ink);
       transition: opacity 0.35s ease;
       pointer-events: none;
@@ -278,141 +278,41 @@
     body.is-projecting .screen-overlay { opacity: 0; }
 
     .screen-overlay strong {
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
     }
 
-    .screen-overlay span {
-      font-size: 0.9rem;
-      color: #5c4e42;
-    }
+    .screen-overlay span { font-size: 0.9rem; color: #5c4e42; }
 
-    /* Plinthe bois + parquet de salon */
+    /* Plinthe + parquet fuyant */
     .baseboard {
-      height: 16px;
-      background: linear-gradient(180deg, #5a3c29 0%, #2d1b12 100%);
+      height: 14px;
+      background: linear-gradient(180deg, #5a3c29 0%, #26160e 100%);
       border-top: 2px solid rgba(255, 211, 122, 0.35);
     }
 
-    .floor-console {
-      position: relative;
-      padding: 26px 18px 18px;
+    .floor-depth {
+      height: 34px;
       background:
-        repeating-linear-gradient(
-          90deg,
-          #2a1912 0px,
-          #3b2419 46px,
-          #21130d 48px
-        );
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    /* Faisceau lumineux volumétrique */
-    .light-beam {
-      position: absolute;
-      top: -12px;
-      width: 78%;
-      max-width: 680px;
-      height: 92px;
-      background: linear-gradient(
-        to top,
-        rgba(255, 232, 175, 0.42) 0%,
-        rgba(255, 244, 214, 0.14) 55%,
-        rgba(255, 255, 255, 0) 100%
-      );
-      clip-path: polygon(45% 100%, 55% 100%, 100% 0%, 0% 0%);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.4s ease;
-    }
-
-    body.is-projecting .light-beam { opacity: 1; }
-
-    /* Projecteur 3D en laiton & fonte */
-    .projector-3d {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      padding: 12px 24px;
-      border-radius: 18px;
-      background:
-        linear-gradient(180deg, #5d6875 0%, #272d35 60%, #16191e 100%);
-      border: 2px solid var(--brass);
-      box-shadow:
-        0 14px 26px rgba(0, 0, 0, 0.75),
-        inset 0 2px 3px rgba(255, 255, 255, 0.35);
-    }
-
-    .reel {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 3px solid var(--brass-bright);
-      background:
-        repeating-conic-gradient(
-          from 0deg,
-          #181c22 0deg 26deg,
-          #9ca3af 26deg 45deg
-        );
-      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
-      position: relative;
-    }
-
-    .reel::after {
-      content: "";
-      position: absolute;
-      inset: 16px;
-      border-radius: 50%;
-      background: var(--brass);
-    }
-
-    body.is-projecting .reel {
-      animation: spinReel 2s linear infinite;
-    }
-
-    @keyframes spinReel {
-      to { transform: rotate(360deg); }
-    }
-
-    .lens-barrel {
-      width: 44px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(90deg, #1f242b, #6b7280, #1f242b);
-      border: 2px solid #d1d5db;
-      display: grid;
-      place-items: center;
-    }
-
-    .lens-glass {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #ffffff 0%, #ffbe3b 65%, #78350f 100%);
-      opacity: 0.45;
-      transition: all 0.35s ease;
-    }
-
-    body.is-projecting .lens-glass {
-      opacity: 1;
-      box-shadow: 0 0 22px rgba(255, 224, 130, 0.95);
+        repeating-linear-gradient(90deg, #24150f 0px, #372117 52px, #190e09 54px),
+        linear-gradient(180deg, rgba(255, 224, 160, 0.16), rgba(0, 0, 0, 0.78));
+      transform: perspective(500px) rotateX(34deg);
+      transform-origin: top center;
+      box-shadow: inset 0 10px 20px rgba(0, 0, 0, 0.75);
     }
 
     .status-line {
-      margin-top: 12px;
-      font-size: 0.9rem;
+      padding: 6px 14px 14px;
+      font-size: 0.88rem;
       color: #ffe9c4;
       text-align: center;
+      background: #0d0b0e;
     }
 
     /* === PAVÉ DE BOBINES === */
     .keypad-panel {
-      padding: 16px;
+      padding: 14px;
       border-radius: 20px;
       background: linear-gradient(180deg, #272d36 0%, #13171d 100%);
       border: 2px solid rgba(217, 164, 65, 0.5);
@@ -491,13 +391,14 @@
       </div>
     </header>
 
-    <section class="salon-stage" aria-label="Salon de projection 3D">
-      <div class="ceiling-coving" aria-hidden="true"></div>
+    <section id="salonStage" class="salon-stage" aria-label="Salon de projection 3D">
+      <div class="ceiling-depth" aria-hidden="true"></div>
 
-      <div class="room-interior">
-        <div class="curtain left" aria-hidden="true"></div>
+      <div id="roomInterior" class="room-interior">
+        <div class="side-wall left" aria-hidden="true"></div>
 
         <div class="feature-wall">
+          <div class="ambient-cone" aria-hidden="true"></div>
           <div class="screen-bezel">
             <div class="projection-frame">
               <video id="videoPlayer" class="projection-video" controls playsinline></video>
@@ -509,20 +410,12 @@
           </div>
         </div>
 
-        <div class="curtain right" aria-hidden="true"></div>
+        <div class="side-wall right" aria-hidden="true"></div>
       </div>
 
       <div class="baseboard" aria-hidden="true"></div>
-
-      <div class="floor-console">
-        <div class="light-beam" aria-hidden="true"></div>
-        <div class="projector-3d" aria-hidden="true">
-          <div class="reel"></div>
-          <div class="lens-barrel"><div class="lens-glass"></div></div>
-          <div class="reel"></div>
-        </div>
-        <div id="nowPlaying" class="status-line">Chargement des bobines vidéo…</div>
-      </div>
+      <div class="floor-depth" aria-hidden="true"></div>
+      <div id="nowPlaying" class="status-line">Chargement des bobines vidéo…</div>
     </section>
 
     <section class="keypad-panel" aria-label="Catalogue vidéo">
@@ -542,6 +435,8 @@
       { file: "V01-souvenirs.webm", title: "Souvenirs", code: "A3" }
     ];
 
+    const salonStageEl = document.getElementById("salonStage");
+    const roomInteriorEl = document.getElementById("roomInterior");
     const keypadEl = document.getElementById("videoKeypad");
     const emptyEl = document.getElementById("keypadEmpty");
     const filterBadgeEl = document.getElementById("filterBadge");
@@ -606,7 +501,7 @@
       videoEl.pause();
       document.body.classList.remove("is-projecting");
       nowPlayingEl.textContent = `Chargement de la bobine : ${video.title}…`;
-      switchTimer = setTimeout(() => startVideo(video), 260);
+      switchTimer = setTimeout(() => startVideo(video), 240);
     }
 
     async function loadRepoVideos() {
@@ -636,9 +531,7 @@
               }));
 
             return { videos, source: `${repo} (${branch})` };
-          } catch {
-            // Essaie la combinaison suivante
-          }
+          } catch {}
         }
       }
       return { videos: FALLBACK_VIDEOS, source: "secours" };
@@ -657,9 +550,7 @@
       keypadEl.innerHTML = "";
 
       if (!filteredVideos.length) {
-        nowPlayingEl.textContent = source === "secours"
-          ? "Aucune vidéo trouvée (quota API GitHub atteint ou filtre trop strict)."
-          : "Aucune vidéo ne correspond au filtre actif. Cliquez sur « Tout afficher ».";
+        nowPlayingEl.textContent = "Aucune vidéo ne correspond au filtre actif. Cliquez sur « Tout afficher ».";
       } else {
         nowPlayingEl.textContent = `Source : ${source} — choisissez une bobine.`;
       }
@@ -679,6 +570,19 @@
       const height = Math.ceil(document.documentElement.scrollHeight) + 16;
       window.parent?.postMessage({ type: "PROJECTOR_HEIGHT", height }, "*");
     }
+
+    salonStageEl.addEventListener("mousemove", (e) => {
+      const rect = salonStageEl.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      roomInteriorEl.style.setProperty("--px", `${(nx * 14).toFixed(1)}px`);
+      roomInteriorEl.style.setProperty("--py", `${(ny * 10).toFixed(1)}px`);
+    });
+
+    salonStageEl.addEventListener("mouseleave", () => {
+      roomInteriorEl.style.setProperty("--px", "0px");
+      roomInteriorEl.style.setProperty("--py", "0px");
+    });
 
     async function init() {
       const params = new URLSearchParams(window.location.search);
