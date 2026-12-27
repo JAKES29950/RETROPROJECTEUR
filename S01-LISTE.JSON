@@ -32,6 +32,18 @@
       "url": "https://youtu.be/WuzUiNpKlnE"
     },
     "S01-CROATIE.mp4",
+    {
+      "type": "youtube",
+      "file": "S01-GRÈCE",
+      "title": "GRÈCE",
+      "url": "https://youtu.be/E_8GaBV_8Ls"
+    },
+    {
+      "type": "youtube",
+      "file": "S01-LIZIO",
+      "title": "LIZIO",
+      "url": "https://youtu.be/58a5sneK5t0"
+    },
     "S01-MILIZAC.mp4",
     {
       "type": "youtube",
@@ -50,6 +62,12 @@
       "file": "S01-NORVEGE",
       "title": "NORVEGE",
       "url": "https://youtu.be/WuzUiNpKlnE"
+    },
+    {
+      "type": "youtube",
+      "file": "S01-PORTUGAL",
+      "title": "PORTUGAL",
+      "url": "https://youtu.be/9II-Qjh1Cc0"
     },
     {
       "type": "youtube",
