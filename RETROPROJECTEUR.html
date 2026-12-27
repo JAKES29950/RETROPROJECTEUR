@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" translate="no">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
   <title>Ciné-Projecteur — Salle de Cinéma</title>
   <!-- Favicon universel inspiré de la symbolique YouTube (SVG intégré) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='12' width='60' height='40' rx='12' fill='%23ff0000' stroke='%23990000' stroke-width='2'/%3E%3Cpolygon points='26,22 26,42 44,32' fill='%23ffffff'/%3E%3C/svg%3E" />
@@ -711,11 +712,10 @@
     </div>
   </div>
 
-  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
     const GITHUB_OWNER = "JAKES29950";
     const GITHUB_REPO = "RETROPROJECTEUR";
-    const GITHUB_BRANCH = "main";
+    const GITHUB_BRANCH = "principal";
     const VIDEO_EXT = /\.(mp4|webm|mov|m4v|ogv)$/i;
     const TOKEN_STORAGE_KEY = `retro_gh_token_${GITHUB_OWNER}_${GITHUB_REPO}`;
     const CACHE_TTL_MS = 60 * 60 * 1000;
@@ -766,13 +766,8 @@
     let activeVideoIndex = -1;
     let switchTimer = null;
     let isUnlocked = false;
-    const localBlobUrls = new Map();
-
-    // État lecteur YouTube (API IFrame)
-    let ytPlayer = null;
-    let ytApiReady = false;
     let ytPaused = true;
-    let ytPendingAction = null;
+    const localBlobUrls = new Map();
 
     function ensureYoutubeOriginParam() {
       return window.location.origin && window.location.origin !== "null"
@@ -780,72 +775,19 @@
         : "";
     }
 
-    function mountYoutubePlayer(videoId, autoplay) {
-      if (!ytApiReady || !window.YT || !window.YT.Player) {
-        ytPendingAction = { videoId, autoplay };
-        const origin = ensureYoutubeOriginParam();
-        youtubeEl.src = `https://www.youtube-nocookie.com/embed/${videoId}?enablejsapi=1&autoplay=${autoplay ? 1 : 0}&rel=0${origin}`;
-        return;
-      }
-
-      if (!ytPlayer) {
-        ytPendingAction = { videoId, autoplay };
-        ytPlayer = new window.YT.Player("youtubePlayer", {
-          videoId,
-          playerVars: {
-            autoplay: autoplay ? 1 : 0,
-            rel: 0,
-            playsinline: 1
-          },
-          events: {
-            onReady: (event) => {
-              if (autoplay) event.target.playVideo();
-              else event.target.cueVideoById(videoId);
-              ytPendingAction = null;
-            },
-            onStateChange: (event) => {
-              const state = event.data;
-              if (state === window.YT.PlayerState.PLAYING) {
-                ytPaused = false;
-                document.body.classList.add("is-projecting");
-                document.body.classList.add("curtains-open");
-                if (activeVideoIndex !== -1 && filteredVideos[activeVideoIndex]) {
-                  nowPlayingEl.textContent = `Projection : ${filteredVideos[activeVideoIndex].file}`;
-                }
-                syncPauseButtons();
-              } else if (state === window.YT.PlayerState.PAUSED) {
-                ytPaused = true;
-                document.body.classList.remove("is-projecting");
-                if (activeVideoIndex !== -1 && filteredVideos[activeVideoIndex]) {
-                  nowPlayingEl.textContent = `Arrêt sur image : ${filteredVideos[activeVideoIndex].file}`;
-                }
-                syncPauseButtons();
-              } else if (state === window.YT.PlayerState.ENDED) {
-                stopAndCloseCurtains("Projection terminée.");
-              }
-            }
-          }
-        });
-        return;
-      }
-
-      if (autoplay) {
-        ytPaused = false;
-        ytPlayer.loadVideoById(videoId);
-      } else {
-        ytPaused = true;
-        ytPlayer.cueVideoById(videoId);
-      }
+    function sendYtCommand(func) {
+      if (!youtubeEl.contentWindow) return;
+      youtubeEl.contentWindow.postMessage(
+        JSON.stringify({ event: "command", func, args: [] }),
+        "*"
+      );
     }
 
-    window.onYouTubeIframeAPIReady = function () {
-      ytApiReady = true;
-      if (ytPendingAction) {
-        const { videoId, autoplay } = ytPendingAction;
-        ytPendingAction = null;
-        mountYoutubePlayer(videoId, autoplay);
-      }
-    };
+    function mountYoutubePlayer(videoId, autoplay) {
+      const origin = ensureYoutubeOriginParam();
+      youtubeEl.src = `https://www.youtube.com/embed/${videoId}?enablejsapi=1&autoplay=${autoplay ? 1 : 0}&rel=0&playsinline=1${origin}`;
+      ytPaused = !autoplay;
+    }
 
     function extractYoutubeId(url) {
       if (!url) return null;
@@ -925,12 +867,21 @@
             if (ytId) return { type: "youtube", file: item, title: `YouTube ${ytId}`, url: item };
             return { type: "file", file: item, title: formatTitle(item) };
           }
-          if (item && (item.type === "youtube" || (item.url && extractYoutubeId(item.url)))) {
-            const fileLabel = item.file || item.name || item.title || "Vidéo YouTube";
-            return { type: "youtube", file: fileLabel, title: item.title || formatTitle(fileLabel), url: item.url };
+          if (item && (String(item.type || "").toLowerCase() === "youtube" || (item.url && extractYoutubeId(item.url)))) {
+            const fileLabel = item.file || item.fichier || item.name || item.title || item.titre || "Vidéo YouTube";
+            return {
+              type: "youtube",
+              file: fileLabel,
+              title: item.title || item.titre || formatTitle(fileLabel),
+              url: item.url
+            };
           }
-          const name = (item && (item.file || item.name)) || "";
-          return { type: "file", file: name, title: (item && item.title) || formatTitle(name) };
+          const name = (item && (item.file || item.fichier || item.name)) || "";
+          return {
+            type: "file",
+            file: name,
+            title: (item && (item.title || item.titre)) || formatTitle(name)
+          };
         })
         .filter((v) => v.type === "youtube" || VIDEO_EXT.test(v.file))
         .sort((a, b) => a.file.localeCompare(b.file, "fr"))
@@ -1046,7 +997,6 @@
       clearTimeout(switchTimer);
       videoEl.pause();
       videoEl.classList.remove("is-visible");
-      if (ytPlayer && ytPlayer.stopVideo) ytPlayer.stopVideo();
       youtubeEl.src = "";
       youtubeEl.classList.remove("is-visible");
       ytPaused = true;
@@ -1074,7 +1024,7 @@
         nowPlayingEl.textContent = autoplay ? `Projection : ${video.file}` : `Image prête : ${video.file}`;
         mountYoutubePlayer(ytId, autoplay);
       } else {
-        if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
+        youtubeEl.src = "";
         youtubeEl.classList.remove("is-visible");
         videoEl.src = mediaUrl(video.file);
         videoEl.classList.add("is-visible");
@@ -1103,7 +1053,7 @@
 
       const wasOpen = document.body.classList.contains("curtains-open");
       videoEl.pause();
-      if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
+      sendYtCommand("pauseVideo");
       document.body.classList.remove("is-projecting");
       document.body.classList.remove("curtains-open");
       nowPlayingEl.textContent = `Préparation : ${video.title}…`;
@@ -1120,13 +1070,13 @@
         if (!ytId) return;
 
         if (activeVideoIndex === index && youtubeEl.classList.contains("is-visible")) {
-          if (!ytPaused && ytPlayer && ytPlayer.pauseVideo) {
-            ytPlayer.pauseVideo();
+          if (!ytPaused) {
+            sendYtCommand("pauseVideo");
             ytPaused = true;
             document.body.classList.remove("is-projecting");
             nowPlayingEl.textContent = `Arrêt sur image : ${video.file}`;
-          } else if (ytPlayer && ytPlayer.playVideo) {
-            ytPlayer.playVideo();
+          } else {
+            sendYtCommand("playVideo");
             ytPaused = false;
             document.body.classList.add("is-projecting");
             document.body.classList.add("curtains-open");
@@ -1289,7 +1239,6 @@
         if (cached && cached.length) return { videos: cached, source: `cache (${currentJsonFile})` };
       }
 
-      // 1. Lecture directe du JSON dédié avec anti-cache strict (utile sur mobile)
       try {
         const jsonRes = await fetch(
           `./${encodeURIComponent(currentJsonFile)}?v=${Date.now()}`,
@@ -1297,7 +1246,9 @@
         );
         if (jsonRes.ok) {
           const data = await jsonRes.json();
-          const list = Array.isArray(data) ? data : (Array.isArray(data.files) ? data.files : null);
+          const list = Array.isArray(data)
+            ? data
+            : (Array.isArray(data.files) ? data.files : (Array.isArray(data.fichiers) ? data.fichiers : null));
           if (list) {
             const videos = normalizeVideos(list);
             writeCache(videos);
@@ -1306,7 +1257,6 @@
         }
       } catch {}
 
-      // 2. Secours : API GitHub Contents
       for (const branch of [GITHUB_BRANCH, "principal", "main"]) {
         try {
           const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/?ref=${branch}&t=${Date.now()}`;
