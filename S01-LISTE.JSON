@@ -1,9 +1,75 @@
-﻿{
+{
   "files": [
+    {
+      "type": "youtube",
+      "file": "S01-ANDALOUSIE",
+      "title": "ANDALOUSIE",
+      "url": "https://youtu.be/Vqz92dguayU"
+    },
     "S01-BAROUDEURS.mp4",
+    {
+      "type": "youtube",
+      "file": "S01-BENELUX",
+      "title": "BENELUX",
+      "url": "https://youtu.be/VZWMpOxy2ac"
+    },
+    {
+      "type": "youtube",
+      "file": "S01-BUDAPEST",
+      "title": "BUDAPEST",
+      "url": "https://youtu.be/ZEInvIztMsw"
+    },
+    {
+      "type": "youtube",
+      "file": "S01-CORSE",
+      "title": "CORSE",
+      "url": "https://youtu.be/5VaQSCEZmE8"
+    },
+    {
+      "type": "youtube",
+      "file": "S01-CRÈTE",
+      "title": "CRÈTE",
+      "url": "https://youtu.be/WuzUiNpKlnE"
+    },
     "S01-CROATIE.mp4",
     "S01-MILIZAC.mp4",
+    {
+      "type": "youtube",
+      "file": "S01-MONTENEGRO",
+      "title": "MONTENEGRO",
+      "url": "https://youtu.be/zhWsCZlJBxI"
+    },
+    {
+      "type": "youtube",
+      "file": "S01-MUNICH",
+      "title": "MUNICH",
+      "url": "https://youtu.be/VGJe9y7O9fo"
+    },
+    {
+      "type": "youtube",
+      "file": "S01-NORVEGE",
+      "title": "NORVEGE",
+      "url": "https://youtu.be/WuzUiNpKlnE"
+    },
+    {
+      "type": "youtube",
+      "file": "S01-SICILE",
+      "title": "SICILE",
+      "url": "https://youtu.be/yw6OcnZxRWk"
+    },
+    {
+      "type": "youtube",
+      "file": "S01-SUISSE",
+      "title": "SUISSE",
+      "url": "https://youtu.be/_IW20h7Wesk"
+    },
     "S01-TIRAGE.mp4",
+    {
+      "type": "youtube",
+      "file": "S01-TOSCANE",
+      "title": "TOSCANE",
+      "url": "https://youtu.be/nLG_EHtDwtU"
+    },
     {
       "type": "youtube",
       "file": "S01-VIENNE",
