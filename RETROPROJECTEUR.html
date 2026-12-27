@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sélectionner vos vidéos </title>
+  <title>Ciné-Projecteur — Salle de Cinéma</title>
+  <!-- Favicon universel inspiré de la symbolique YouTube (SVG intégré) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='12' width='60' height='40' rx='12' fill='%23ff0000' stroke='%23990000' stroke-width='2'/%3E%3Cpolygon points='26,22 26,42 44,32' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='12' width='60' height='40' rx='12' fill='%23ff0000'/%3E%3Cpolygon points='26,22 26,42 44,32' fill='%23ffffff'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --wood-dark: #1d120e;
+      --velvet-dark: #3a050b;
+      --velvet-mid: #7d0b19;
+      --velvet-light: #b81427;
       --brass: #d9a441;
       --brass-bright: #ffd37a;
       --cyan-glow: #38f2ff;
@@ -22,28 +27,28 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       color: #fff6e5;
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(255, 206, 118, 0.16), transparent 55%),
-        radial-gradient(circle at 12% 85%, rgba(56, 242, 255, 0.1), transparent 45%),
-        radial-gradient(circle at 88% 85%, rgba(255, 107, 87, 0.1), transparent 45%),
-        #090a0f;
+        radial-gradient(ellipse at 50% 0%, rgba(184, 20, 39, 0.24), transparent 55%),
+        radial-gradient(circle at 12% 85%, rgba(255, 211, 122, 0.08), transparent 45%),
+        #070406;
       display: flex;
       justify-content: center;
     }
 
     .lounge-shell {
       width: 100%;
-      max-width: 960px;
-      border-radius: 28px;
+      max-width: 980px;
+      border-radius: 26px;
       padding: 14px;
       background:
-        linear-gradient(165deg, rgba(255, 211, 122, 0.2), transparent 35%),
-        linear-gradient(180deg, #271b19 0%, #120e11 100%);
+        linear-gradient(165deg, rgba(255, 211, 122, 0.14), transparent 35%),
+        linear-gradient(180deg, #1f0e11 0%, #0d0709 100%);
       border: 2px solid rgba(217, 164, 65, 0.55);
       box-shadow:
-        0 18px 44px rgba(0, 0, 0, 0.8),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        0 18px 44px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
 
+    /* === BARRE SUPÉRIEURE === */
     .top-bar {
       display: flex;
       flex-wrap: wrap;
@@ -52,9 +57,9 @@
       gap: 10px;
       padding: 8px 16px;
       border-radius: 999px;
-      background: linear-gradient(180deg, #3c4654 0%, #192029 100%);
-      border: 2px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      background: linear-gradient(180deg, #3c181d 0%, #1d090c 100%);
+      border: 2px solid rgba(255, 211, 122, 0.65);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
       margin-bottom: 12px;
     }
 
@@ -69,8 +74,8 @@
     }
 
     body.is-projecting .lamp-dot {
-      background: var(--brass-bright);
-      box-shadow: 0 0 14px var(--brass-bright), 0 0 28px rgba(255, 190, 59, 0.7);
+      background: #ff2a2a;
+      box-shadow: 0 0 12px #ff2a2a, 0 0 24px rgba(255, 42, 42, 0.75);
     }
 
     .brand {
@@ -81,6 +86,16 @@
       color: var(--brass-bright);
     }
 
+    .filter-badge {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #120608;
+      border: 1px solid rgba(255, 211, 122, 0.45);
+      color: var(--brass-bright);
+      font-weight: 700;
+    }
+
     .controls-right {
       display: flex;
       flex-wrap: wrap;
@@ -89,20 +104,20 @@
     }
 
     .filter-input {
-      width: 165px;
+      width: 155px;
       font: inherit;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       padding: 5px 12px;
       border-radius: 999px;
-      border: 1px solid var(--cyan-glow);
-      background: rgba(12, 18, 28, 0.85);
-      color: #d6fcff;
+      border: 1px solid var(--brass);
+      background: rgba(14, 6, 8, 0.9);
+      color: #fff3dc;
       outline: none;
     }
 
-    .filter-input::placeholder { color: rgba(214, 252, 255, 0.55); }
-    .filter-input:focus { box-shadow: 0 0 0 2px rgba(56, 242, 255, 0.35); }
+    .filter-input::placeholder { color: rgba(255, 243, 220, 0.5); }
+    .filter-input:focus { box-shadow: 0 0 0 2px rgba(255, 211, 122, 0.35); }
 
     .action-btn {
       font: inherit;
@@ -111,159 +126,223 @@
       padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid var(--brass-bright);
-      background: linear-gradient(180deg, #4b3822 0%, #261b10 100%);
+      background: linear-gradient(180deg, #59261e 0%, #2a100c 100%);
       color: var(--brass-bright);
       cursor: pointer;
       white-space: nowrap;
+      transition: filter 0.15s ease, transform 0.08s ease;
     }
 
-    .action-btn:hover { filter: brightness(1.15); }
+    .action-btn.dir-btn {
+      background: linear-gradient(180deg, #ffe6a7 0%, #d9a441 100%);
+      color: #241711;
+      border-color: #fff4d1;
+      font-weight: 800;
+    }
 
-    /* === SALON EN PROFONDEUR 3D (FORMAT COMPACT) === */
-    .salon-stage {
+    .action-btn:hover { filter: brightness(1.14); }
+    .action-btn:active { transform: translateY(1px); }
+
+    /* === SALLE DE CINÉMA === */
+    .cinema-stage {
       position: relative;
       border-radius: 20px;
       overflow: hidden;
-      background: #08090d;
-      border: 2px solid rgba(217, 164, 65, 0.38);
-      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.9);
+      background: #080405;
+      border: 2px solid rgba(217, 164, 65, 0.45);
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.95);
       margin-bottom: 12px;
-      perspective: 1200px;
     }
 
-    .ceiling-depth {
-      height: 18px;
-      background: linear-gradient(180deg, #06070a 0%, #1c2230 65%, #2f384a 100%);
-      transform: rotateX(-24deg);
-      transform-origin: top center;
+    .cinema-valance {
+      height: 22px;
       position: relative;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.75);
-    }
-
-    .ceiling-depth::after {
-      content: "";
-      position: absolute;
-      left: 8%;
-      right: 8%;
-      bottom: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(56, 242, 255, 0.5), rgba(255, 211, 122, 0.9), rgba(56, 242, 255, 0.5), transparent);
-      filter: blur(1px);
+      z-index: 6;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          var(--velvet-dark) 0px,
+          var(--velvet-mid) 16px,
+          var(--velvet-light) 24px,
+          var(--velvet-dark) 36px
+        );
+      border-bottom: 3px solid var(--brass);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.8);
     }
 
     .room-interior {
-      --px: 0px;
-      --py: 0px;
       position: relative;
       display: grid;
-      grid-template-columns: 64px 1fr 64px;
+      grid-template-columns: 52px 1fr 52px;
       align-items: stretch;
-      padding: 10px 0 12px;
+      padding: 10px 0 0;
       background:
-        radial-gradient(ellipse at 50% 45%, rgba(255, 232, 185, 0.14), transparent 64%),
-        linear-gradient(180deg, #111521 0%, #18141d 72%, #0e0b0d 100%);
+        radial-gradient(ellipse at 50% 42%, rgba(255, 224, 150, 0.14), transparent 62%),
+        linear-gradient(180deg, #160609 0%, #0d0406 100%);
     }
 
-    .side-wall {
+    .side-drape {
       position: relative;
-      overflow: hidden;
       z-index: 3;
-      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85);
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #2a0408 0px,
+          #6b0a16 12px,
+          #1c0205 22px,
+          #8a1020 34px
+        );
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.85);
     }
 
-    .side-wall.left {
-      transform: skewY(6deg) translateX(calc(var(--px) * -0.25));
-      background: repeating-linear-gradient(90deg, #240a12 0px, #58182b 10px, #1c070e 20px, #722138 30px);
-      border-right: 2px solid rgba(255, 211, 122, 0.18);
-    }
-
-    .side-wall.right {
-      transform: skewY(-6deg) translateX(calc(var(--px) * 0.25));
-      background: repeating-linear-gradient(90deg, #240a12 0px, #58182b 10px, #1c070e 20px, #722138 30px);
-      border-left: 2px solid rgba(255, 211, 122, 0.18);
-    }
-
-    .feature-wall {
-      position: relative;
-      margin: 0 10px;
-      padding: 12px;
-      border-radius: 12px;
-      background: radial-gradient(circle at 50% 46%, #ffffff 0%, #efe9dc 56%, #c8beac 100%);
-      box-shadow:
-        inset 0 0 48px rgba(20, 14, 10, 0.32),
-        0 20px 40px rgba(0, 0, 0, 0.8);
-      transform: translate3d(calc(var(--px) * 0.35), calc(var(--py) * 0.25), -20px) scale(0.985);
-      transition: transform 0.18s ease-out;
-    }
-
-    .feature-wall::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 12px;
-      background: rgba(10, 12, 20, 0.45);
-      transition: opacity 0.45s ease;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    body.is-projecting .feature-wall::before { opacity: 0; }
-
-    .ambient-cone {
-      position: absolute;
-      inset: -10px;
-      border-radius: 16px;
-      background: radial-gradient(ellipse at 50% 50%, rgba(255, 238, 195, 0.38), transparent 70%);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 1;
-      transition: opacity 0.5s ease;
-    }
-
-    body.is-projecting .ambient-cone { opacity: 1; }
+    .side-drape.left { border-right: 2px solid rgba(217, 164, 65, 0.28); }
+    .side-drape.right { border-left: 2px solid rgba(217, 164, 65, 0.28); }
 
     .screen-bezel {
       position: relative;
       z-index: 3;
+      margin: 0 10px;
       padding: 8px;
       border-radius: 10px;
-      background: linear-gradient(145deg, #563d2d 0%, #1b120e 55%, #755438 100%);
+      background: linear-gradient(145deg, #4b3123 0%, #1a100c 55%, #664631 100%);
       box-shadow:
-        0 14px 28px rgba(0, 0, 0, 0.45),
-        inset 0 1px 2px rgba(255, 224, 165, 0.55);
+        0 14px 32px rgba(0, 0, 0, 0.75),
+        inset 0 1px 2px rgba(255, 224, 165, 0.45);
     }
 
     .projection-frame {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      max-height: 360px;
+      max-height: 410px;
       margin: 0 auto;
       border-radius: 6px;
       overflow: hidden;
-      background: #08090d;
+      background: #000;
       border: 2px solid rgba(255, 211, 122, 0.35);
       transition: box-shadow 0.4s ease;
     }
 
     body.is-projecting .projection-frame {
       box-shadow:
-        0 0 38px rgba(255, 236, 190, 0.72),
-        0 0 84px rgba(255, 196, 105, 0.32);
-      animation: filmFlicker 0.16s infinite alternate;
+        0 0 34px rgba(255, 232, 180, 0.45),
+        0 0 70px rgba(184, 20, 39, 0.35);
     }
 
-    @keyframes filmFlicker {
-      from { filter: brightness(0.985) contrast(1.01); }
-      to { filter: brightness(1.015) contrast(1.03); }
-    }
-
-    .projection-video {
+    .projection-video,
+    .projection-iframe {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      border: 0;
       background: #000;
+      display: none;
+    }
+
+    .projection-video.is-visible {
       display: block;
+      object-fit: contain;
+    }
+
+    .projection-iframe.is-visible {
+      display: block;
+    }
+
+    /* === RIDEAUX ROUGES DE SCÈNE === */
+    .curtain {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      z-index: 5;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #3b040a 0px,
+          #8f0e1e 16px,
+          #5e0610 28px,
+          #b81427 40px,
+          #42040b 52px
+        );
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.65);
+      transition: transform 1.15s cubic-bezier(0.25, 0.85, 0.25, 1);
+    }
+
+    .curtain::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: linear-gradient(180deg, #ffe08a 0%, #b88425 50%, #ffe08a 100%);
+    }
+
+    .curtain-left {
+      left: 0;
+      transform: translateX(0%);
+      border-right: 1px solid #300207;
+    }
+    .curtain-left::after { right: 0; }
+
+    .curtain-right {
+      right: 0;
+      transform: translateX(0%);
+      border-left: 1px solid #300207;
+    }
+    .curtain-right::after { left: 0; }
+
+    body.curtains-open .curtain-left { transform: translateX(-92%); }
+    body.curtains-open .curtain-right { transform: translateX(92%); }
+
+    .screen-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+      color: var(--brass-bright);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    body.curtains-open .screen-overlay { opacity: 0; }
+
+    .screen-overlay strong {
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .screen-overlay span {
+      font-size: 0.88rem;
+      color: #ffe9c4;
+    }
+
+    /* === RANGÉE DE FAUTEUILS CINÉMA === */
+    .cinema-seats {
+      height: 22px;
+      margin-top: 8px;
+      background:
+        radial-gradient(ellipse at 50% 100%, #7d0b19 0%, #3a050b 58%, transparent 60%) 0 100% / 38px 18px repeat-x,
+        linear-gradient(180deg, #0b0305 0%, #050203 100%);
+      border-top: 2px solid rgba(217, 164, 65, 0.25);
+    }
+
+    .status-line {
+      padding: 7px 12px 9px;
+      font-size: 0.84rem;
+      color: #ffe9c4;
+      text-align: center;
+      background: #0b0507;
+      border-top: 1px solid rgba(217, 164, 65, 0.2);
     }
 
     .exit-fs-btn {
@@ -274,91 +353,28 @@
       z-index: 2147483647;
       padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      background: rgba(12, 14, 20, 0.45);
-      color: rgba(255, 246, 229, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(12, 14, 20, 0.65);
+      color: #fff6e5;
       font: inherit;
       font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
       cursor: pointer;
-      backdrop-filter: blur(6px);
-      opacity: 0.55;
-      transition: opacity 0.2s ease, background 0.2s ease;
     }
 
-    .exit-fs-btn:hover {
-      opacity: 1;
-      background: rgba(12, 14, 20, 0.82);
-    }
+    body.is-fullscreen .exit-fs-btn { display: inline-flex; align-items: center; gap: 6px; }
 
-    body.is-fullscreen .exit-fs-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .screen-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 16px;
-      text-align: center;
-      background: radial-gradient(circle at 50% 45%, rgba(255, 250, 240, 0.96) 0%, rgba(226, 216, 198, 0.95) 100%);
-      color: var(--ink);
-      transition: opacity 0.35s ease;
-      pointer-events: none;
-    }
-
-    body.has-loaded-frame .screen-overlay { opacity: 0; }
-
-    .screen-overlay strong {
-      font-size: 1.08rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .screen-overlay span { font-size: 0.88rem; color: #5c4e42; }
-
-    .baseboard {
-      height: 10px;
-      background: linear-gradient(180deg, #5a3c29 0%, #26160e 100%);
-      border-top: 2px solid rgba(255, 211, 122, 0.35);
-    }
-
-    .floor-depth {
-      height: 16px;
-      background:
-        repeating-linear-gradient(90deg, #24150f 0px, #372117 52px, #190e09 54px),
-        linear-gradient(180deg, rgba(255, 224, 160, 0.16), rgba(0, 0, 0, 0.78));
-      transform: perspective(500px) rotateX(34deg);
-      transform-origin: top center;
-      box-shadow: inset 0 8px 16px rgba(0, 0, 0, 0.75);
-    }
-
-    .status-line {
-      padding: 6px 12px 9px;
-      font-size: 0.84rem;
-      color: #ffe9c4;
-      text-align: center;
-      background: #0d0b0e;
-    }
-
-    /* === PAVÉ DE BOBINES AVEC BOUTON PAUSE PAR VIDÉO === */
+    /* === CATALOGUE / PAVÉ DE BOBINES === */
     .keypad-panel {
       padding: 12px;
       border-radius: 18px;
-      background: linear-gradient(180deg, #272d36 0%, #13171d 100%);
+      background: linear-gradient(180deg, #271518 0%, #12090b 100%);
       border: 2px solid rgba(217, 164, 65, 0.5);
     }
 
     .keypad-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 8px;
     }
 
@@ -373,8 +389,8 @@
       min-width: 0;
       display: flex;
       align-items: center;
-      gap: 9px;
-      padding: 8px 11px;
+      gap: 8px;
+      padding: 8px 10px;
       border: 2px solid #d9a441;
       border-radius: 11px;
       background: linear-gradient(180deg, #fff8e7 0%, #e4cfa9 100%);
@@ -389,25 +405,45 @@
     .key-btn[aria-pressed="true"],
     .key-btn.is-active {
       transform: translateY(2px);
-      box-shadow: 0 1px 0 #5b3f18, 0 0 18px rgba(255, 107, 87, 0.75);
+      box-shadow: 0 1px 0 #5b3f18, 0 0 16px rgba(255, 107, 87, 0.75);
       background: linear-gradient(180deg, #fff3d1 0%, #ffc870 100%);
       border-color: var(--coral-glow);
     }
 
     .key-code {
-      padding: 2px 7px;
+      flex: 0 0 auto;
+      padding: 2px 6px;
       border-radius: 6px;
       background: #171c24;
       color: var(--cyan-glow);
       font-weight: 800;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+    }
+
+    .key-source-tag {
+      flex: 0 0 auto;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .key-source-tag.is-yt {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .key-source-tag.is-file {
+      background: #2d1c14;
+      color: #ffd37a;
     }
 
     .key-title {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
     }
 
@@ -415,20 +451,17 @@
       flex: 0 0 40px;
       border: 2px solid #d9a441;
       border-radius: 11px;
-      background: linear-gradient(180deg, #2d3644 0%, #161b22 100%);
+      background: linear-gradient(180deg, #3c1c20 0%, #1d0c0e 100%);
       color: var(--brass-bright);
       font-size: 0.92rem;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 3px 0 #0e1217, 0 5px 10px rgba(0, 0, 0, 0.4);
-      transition: transform 0.08s ease, filter 0.15s ease;
+      box-shadow: 0 3px 0 #0e0607, 0 5px 10px rgba(0, 0, 0, 0.4);
     }
 
-    .pause-btn:hover { filter: brightness(1.18); }
-    .pause-btn.is-paused {
-      border-color: var(--cyan-glow);
-      color: var(--cyan-glow);
-    }
+    .pause-btn:hover:not(:disabled) { filter: brightness(1.18); }
+    .pause-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .pause-btn.is-paused { border-color: var(--cyan-glow); color: var(--cyan-glow); }
 
     .keypad-empty {
       margin: 0;
@@ -437,10 +470,193 @@
       text-align: center;
     }
 
+    /* === MODALE RÉPERTOIRE === */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 4, 6, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.is-open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #faf7f0 0%, #e7dfd2 100%);
+      color: var(--ink);
+      border-radius: 22px;
+      border: 3px solid #966a4a;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #2d1c14;
+    }
+
+    .close-btn {
+      border: none;
+      background: #2b1d15;
+      color: #ffd166;
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .auth-box, .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .auth-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-input {
+      flex: 1 1 180px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 2px solid #b59a7a;
+      font: inherit;
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .modal-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 2px solid #5b3a29;
+      background: linear-gradient(180deg, #ffe6a7 0%, #f59e0b 100%);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .modal-btn.secondary { background: linear-gradient(180deg, #fffaf0 0%, #dfd3be 100%); }
+    .modal-btn.yt-btn {
+      background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+      color: #fff;
+      border-color: #7f1d1d;
+    }
+    .modal-btn.danger {
+      background: linear-gradient(180deg, #f8897e 0%, #d9483b 100%);
+      color: #fff;
+      border-color: #7c1f17;
+    }
+
+    .auth-error {
+      color: #b91c1c;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .section-box {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid #c9b498;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-box.is-dashed { border-style: dashed; border-color: #966a4a; }
+    .section-box label { font-size: 0.82rem; font-weight: 800; color: #2d1c14; }
+
+    .token-status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin: 0;
+      color: #5b3a29;
+    }
+    .token-status.is-ok { color: #166534; }
+
+    .dir-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .dir-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid #cbb9a0;
+    }
+
+    .dir-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .dir-item-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    .dir-item-sub {
+      font-size: 0.74rem;
+      color: #6b5748;
+      word-break: break-all;
+    }
+
+    .dir-item-actions { display: flex; gap: 6px; }
+
+    .modal-note {
+      font-size: 0.76rem;
+      color: #5b3a29;
+      margin: 0 0 10px;
+      line-height: 1.4;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     @media (max-width: 640px) {
-      .room-interior { grid-template-columns: 18px 1fr 18px; }
-      .feature-wall { margin: 0 6px; padding: 8px; }
-      .filter-input { width: 130px; }
+      .room-interior { grid-template-columns: 16px 1fr 16px; }
+      .screen-bezel { margin: 0 4px; padding: 5px; }
+      .filter-input { width: 125px; }
     }
   </style>
 </head>
@@ -454,77 +670,223 @@
       <div class="brand-group">
         <span class="lamp-dot" aria-hidden="true"></span>
         <div class="brand">Ciné-Projecteur 60</div>
+        <span id="filterBadge" class="filter-badge">Filtre : tous</span>
       </div>
       <div class="controls-right">
         <input id="filterInput" class="filter-input" type="search" placeholder="Filtre (ex: S01-)…" aria-label="Filtrer les vidéos" />
         <button id="clearFilterBtn" class="action-btn" type="button" hidden>Tout afficher</button>
         <button id="fullscreenBtn" class="action-btn" type="button">Plein écran</button>
+        <button id="openDirBtn" class="action-btn dir-btn" type="button" title="Gérer le répertoire de la série">
+          📁 Répertoire
+        </button>
       </div>
     </header>
 
-    <section id="salonStage" class="salon-stage" aria-label="Salon de projection 3D">
-      <div class="ceiling-depth" aria-hidden="true"></div>
+    <section class="cinema-stage" aria-label="Salle de cinéma">
+      <div class="cinema-valance" aria-hidden="true"></div>
 
-      <div id="roomInterior" class="room-interior">
-        <div class="side-wall left" aria-hidden="true"></div>
+      <div class="room-interior">
+        <div class="side-drape left" aria-hidden="true"></div>
 
-        <div class="feature-wall">
-          <div class="ambient-cone" aria-hidden="true"></div>
-          <div class="screen-bezel">
-            <div id="projectionFrame" class="projection-frame">
-              <video id="videoPlayer" class="projection-video" controls playsinline preload="metadata"></video>
-              <div id="screenOverlay" class="screen-overlay">
-                <strong>Mur de projection prêt</strong>
-                <span>Sélectionnez une bobine vidéo pour illuminer le salon</span>
-              </div>
+        <div class="screen-bezel">
+          <div id="projectionFrame" class="projection-frame">
+            <video id="videoPlayer" class="projection-video" controls playsinline preload="metadata"></video>
+            <iframe
+              id="youtubePlayer"
+              class="projection-iframe"
+              title="Lecteur YouTube"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+
+            <div class="curtain curtain-left" aria-hidden="true"></div>
+            <div class="curtain curtain-right" aria-hidden="true"></div>
+
+            <div id="screenOverlay" class="screen-overlay">
+              <strong>Salle de cinéma prête</strong>
+              <span>Sélectionnez un film ou une vidéo YouTube pour ouvrir les rideaux</span>
             </div>
           </div>
         </div>
 
-        <div class="side-wall right" aria-hidden="true"></div>
+        <div class="side-drape right" aria-hidden="true"></div>
       </div>
 
-      <div class="baseboard" aria-hidden="true"></div>
-      <div class="floor-depth" aria-hidden="true"></div>
-      <div id="nowPlaying" class="status-line">Chargement des bobines vidéo…</div>
+      <div class="cinema-seats" aria-hidden="true"></div>
+      <div id="nowPlaying" class="status-line">Chargement du catalogue vidéo…</div>
     </section>
 
     <section class="keypad-panel" aria-label="Catalogue vidéo">
       <div id="videoKeypad" class="keypad-grid" role="group"></div>
-      <p id="keypadEmpty" class="keypad-empty" hidden>Aucun fichier vidéo (.mp4 / .webm / .mov) ne correspond au filtre.</p>
+      <p id="keypadEmpty" class="keypad-empty" hidden>Aucune vidéo ne correspond au filtre actif.</p>
     </section>
   </main>
 
+  <!-- Modale Répertoire protégée par mot de passe -->
+  <div id="dirModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dirModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="dirModalTitle" class="modal-title">📁 Répertoire vidéo de la série</h2>
+        <button id="closeDirBtn" class="close-btn" type="button" aria-label="Fermer">✕</button>
+      </div>
+
+      <!-- Étape 1 : Mot de passe -->
+      <form id="authForm" class="auth-box">
+        <label for="dirPassword">Entrez le mot de passe pour gérer les vidéos :</label>
+        <div class="auth-row">
+          <input id="dirPassword" class="modal-input" type="password" placeholder="Mot de passe" autocomplete="off" />
+          <button class="modal-btn" type="submit">Déverrouiller</button>
+        </div>
+        <p id="authError" class="auth-error" hidden>Mot de passe incorrect.</p>
+      </form>
+
+      <!-- Étape 2 : Gestion des vidéos + Sync GitHub -->
+      <div id="dirManager" hidden>
+        <p id="dirSeriesInfo" class="modal-note"></p>
+
+        <!-- Token GitHub -->
+        <div class="section-box">
+          <label for="ghTokenInput">Token GitHub (sync automatique de <code id="jsonFileNameLabel">LISTE.JSON</code>) :</label>
+          <div class="auth-row">
+            <input id="ghTokenInput" class="modal-input" type="password" placeholder="github_pat_..." autocomplete="off" />
+            <button id="saveTokenBtn" class="modal-btn" type="button">Enregistrer</button>
+          </div>
+          <p id="tokenStatus" class="token-status">Aucun token enregistré (mode local uniquement).</p>
+        </div>
+
+        <!-- Ajout 1 : Fichier vidéo local (dépôt GitHub) -->
+        <div class="section-box is-dashed">
+          <label for="fileUpload">1. Ajouter un fichier vidéo (.mp4, .webm, .mov) :</label>
+          <input id="fileUpload" type="file" accept=".mp4,.webm,.mov,.m4v,.ogv,video/*" />
+        </div>
+
+        <!-- Ajout 2 : URL YouTube -->
+        <div class="section-box is-dashed">
+          <label>2. Ajouter une vidéo YouTube (préfixe appliqué automatiquement) :</label>
+          <div class="auth-row">
+            <input id="ytTitleInput" class="modal-input" type="text" placeholder="Nom attribué (ex: Concert Live)" />
+            <input id="ytUrlInput" class="modal-input" type="url" placeholder="Collez l'URL YouTube ici…" />
+            <button id="addYtBtn" class="modal-btn yt-btn" type="button">+ Ajouter YouTube</button>
+          </div>
+        </div>
+
+        <div id="dirList" class="dir-list"></div>
+
+        <p class="modal-note">
+          À chaque ajout, modification ou suppression, <code id="jsonFileNameNote">LISTE.JSON</code> est mis à jour automatiquement sur GitHub si un token valide est enregistré (scope recommandé : <strong>Contents: Read and write</strong> sur <code>RETROPROJECTEUR</code>).
+        </p>
+
+        <div class="modal-footer">
+          <button id="copyJsonBtn" class="modal-btn secondary" type="button">📋 Copier JSON</button>
+          <button id="resetCacheBtn" class="modal-btn secondary" type="button">↻ Recharger depuis GitHub</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const GITHUB_OWNER = "JAKES29950";
-    const REPO_CANDIDATES = ["RETROPROJECTEUR", "JUKE-BOX"];
+    const GITHUB_REPO = "RETROPROJECTEUR";
+    const GITHUB_BRANCH = "main";
     const VIDEO_EXT = /\.(mp4|webm|mov|m4v|ogv)$/i;
+    const TOKEN_STORAGE_KEY = `retro_gh_token_${GITHUB_OWNER}_${GITHUB_REPO}`;
+    const CACHE_TTL_MS = 60 * 60 * 1000;
+    const DIR_PASSWORD = "JAKEZBOX";
 
     const FALLBACK_VIDEOS = [
-      { file: "V01-demo-mur-blanc.mp4", title: "Demo salon 3D", code: "A1" },
-      { file: "V01-retro-spot.mp4", title: "Retro spot", code: "A2" },
-      { file: "V01-souvenirs.webm", title: "Souvenirs", code: "A3" }
+      { file: "S01-demo-mur-blanc.mp4", title: "Demo salle 3D", type: "file" },
+      { file: "S01-retro-spot.mp4", title: "Retro spot", type: "file" }
     ];
 
-    const salonStageEl = document.getElementById("salonStage");
-    const roomInteriorEl = document.getElementById("roomInterior");
+    // Éléments DOM
     const projectionFrameEl = document.getElementById("projectionFrame");
     const exitFullscreenBtn = document.getElementById("exitFullscreenBtn");
     const keypadEl = document.getElementById("videoKeypad");
     const emptyEl = document.getElementById("keypadEmpty");
+    const filterBadgeEl = document.getElementById("filterBadge");
     const filterInputEl = document.getElementById("filterInput");
     const clearFilterBtn = document.getElementById("clearFilterBtn");
     const fullscreenBtn = document.getElementById("fullscreenBtn");
     const nowPlayingEl = document.getElementById("nowPlaying");
     const videoEl = document.getElementById("videoPlayer");
+    const youtubeEl = document.getElementById("youtubePlayer");
 
-    let activeRepo = REPO_CANDIDATES[0];
+    // Modale Répertoire
+    const openDirBtn = document.getElementById("openDirBtn");
+    const closeDirBtn = document.getElementById("closeDirBtn");
+    const dirModal = document.getElementById("dirModal");
+    const authForm = document.getElementById("authForm");
+    const dirPasswordInput = document.getElementById("dirPassword");
+    const authError = document.getElementById("authError");
+    const dirManager = document.getElementById("dirManager");
+    const dirSeriesInfo = document.getElementById("dirSeriesInfo");
+    const jsonFileNameLabel = document.getElementById("jsonFileNameLabel");
+    const jsonFileNameNote = document.getElementById("jsonFileNameNote");
+    const ghTokenInput = document.getElementById("ghTokenInput");
+    const saveTokenBtn = document.getElementById("saveTokenBtn");
+    const tokenStatus = document.getElementById("tokenStatus");
+    const fileUpload = document.getElementById("fileUpload");
+    const ytTitleInput = document.getElementById("ytTitleInput");
+    const ytUrlInput = document.getElementById("ytUrlInput");
+    const addYtBtn = document.getElementById("addYtBtn");
+    const dirList = document.getElementById("dirList");
+    const copyJsonBtn = document.getElementById("copyJsonBtn");
+    const resetCacheBtn = document.getElementById("resetCacheBtn");
+
     let allVideos = [];
     let filteredVideos = [];
-    let activeVideoIndex = -1;
     let currentFilter = "";
-    let currentSource = "";
+    let currentJsonFile = "LISTE.JSON";
+    let activeVideoIndex = -1;
     let switchTimer = null;
+    let isUnlocked = false;
+    const localBlobUrls = new Map();
+
+    // Extraction d'ID YouTube depuis n'importe quel format d'URL
+    function extractYoutubeId(url) {
+      if (!url) return null;
+      const patterns = [
+        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+        /^([a-zA-Z0-9_-]{11})$/
+      ];
+      for (const p of patterns) {
+        const match = url.trim().match(p);
+        if (match) return match[1];
+      }
+      return null;
+    }
+
+    function getJsonFileName(filter) {
+      const clean = (filter || "").replace(/^#/, "").trim();
+      if (!clean) return "LISTE.JSON";
+      const normalized = clean.endsWith("-") ? clean : `${clean}-`;
+      return `${normalized.toUpperCase()}LISTE.JSON`;
+    }
+
+    function getCacheKey() {
+      return `retro_videos_${GITHUB_OWNER}_${GITHUB_REPO}_${currentJsonFile}`;
+    }
+
+    function updateJsonFileLabels() {
+      if (jsonFileNameLabel) jsonFileNameLabel.textContent = currentJsonFile;
+      if (jsonFileNameNote) jsonFileNameNote.textContent = currentJsonFile;
+      if (copyJsonBtn) copyJsonBtn.textContent = `📋 Copier ${currentJsonFile}`;
+    }
+
+    function getGithubToken() {
+      return localStorage.getItem(TOKEN_STORAGE_KEY) || "";
+    }
+
+    function refreshTokenStatus() {
+      const token = getGithubToken().trim();
+      if (token) {
+        tokenStatus.textContent = `Token enregistré — synchronisation automatique de ${currentJsonFile} active.`;
+        tokenStatus.classList.add("is-ok");
+      } else {
+        tokenStatus.textContent = "Aucun token enregistré (mode local uniquement).";
+        tokenStatus.classList.remove("is-ok");
+      }
+    }
 
     function buildCode(index) {
       const banks = ["A", "B", "C", "D"];
@@ -540,54 +902,214 @@
     }
 
     function mediaUrl(filename) {
-      const encoded = encodeURIComponent(filename).replace(/%2F/g, "/");
-      return `https://${GITHUB_OWNER.toLowerCase()}.github.io/${encodeURIComponent(activeRepo)}/${encoded}`;
+      if (localBlobUrls.has(filename)) return localBlobUrls.get(filename);
+      return encodeURI(filename).replace(/#/g, "%23");
+    }
+
+    function matchesFilter(entry) {
+      const norm = currentFilter.replace(/^#/, "").trim().toLowerCase();
+      if (!norm) return true;
+      const target = (entry.file || entry.name || entry.title || "").toLowerCase();
+      return target.startsWith(norm) || target.includes(norm);
+    }
+
+    function normalizeVideos(rawList) {
+      return rawList
+        .map((item) => {
+          if (typeof item === "string") {
+            const ytId = extractYoutubeId(item);
+            if (ytId) {
+              return { type: "youtube", file: item, title: `YouTube ${ytId}`, url: item };
+            }
+            return { type: "file", file: item, title: formatTitle(item) };
+          }
+          if (item && (item.type === "youtube" || (item.url && extractYoutubeId(item.url)))) {
+            const fileLabel = item.file || item.name || item.title || "Vidéo YouTube";
+            return {
+              type: "youtube",
+              file: fileLabel,
+              title: item.title || formatTitle(fileLabel),
+              url: item.url
+            };
+          }
+          const name = (item && (item.file || item.name)) || "";
+          return {
+            type: "file",
+            file: name,
+            title: (item && item.title) || formatTitle(name)
+          };
+        })
+        .filter((v) => v.type === "youtube" || VIDEO_EXT.test(v.file))
+        .sort((a, b) => a.file.localeCompare(b.file, "fr"))
+        .map((v, idx) => ({ ...v, code: buildCode(idx) }));
+    }
+
+    function serializeForJson(videosList) {
+      return {
+        files: videosList.map((v) =>
+          v.type === "youtube"
+            ? { type: "youtube", file: v.file, title: v.title, url: v.url }
+            : v.file
+        )
+      };
+    }
+
+    function readCache() {
+      try {
+        const raw = localStorage.getItem(getCacheKey());
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.videos) || !parsed.timestamp) return null;
+        if (Date.now() - parsed.timestamp > CACHE_TTL_MS && !parsed.manual) return null;
+        return parsed.videos;
+      } catch {
+        return null;
+      }
+    }
+
+    function writeCache(videos, manual = false) {
+      try {
+        localStorage.setItem(getCacheKey(), JSON.stringify({
+          timestamp: Date.now(),
+          manual,
+          videos
+        }));
+      } catch {}
+    }
+
+    async function syncListeJsonToGithub(videosList) {
+      const token = getGithubToken().trim();
+      if (!token) return { ok: false, reason: "missing_token" };
+
+      const endpoint = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${encodeURIComponent(currentJsonFile)}`;
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+
+      let sha = undefined;
+      try {
+        const existingRes = await fetch(`${endpoint}?ref=${encodeURIComponent(GITHUB_BRANCH)}`, {
+          headers,
+          cache: "no-store"
+        });
+        if (existingRes.ok) {
+          const existingData = await existingRes.json();
+          sha = existingData.sha;
+        }
+      } catch {}
+
+      const jsonContent = JSON.stringify(serializeForJson(videosList), null, 2) + "\n";
+      const base64Content = btoa(unescape(encodeURIComponent(jsonContent)));
+
+      const putRes = await fetch(endpoint, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify({
+          message: `Mise à jour automatique ${currentJsonFile} (${videosList.length} vidéos)`,
+          content: base64Content,
+          branch: GITHUB_BRANCH,
+          ...(sha ? { sha } : {})
+        })
+      });
+
+      if (!putRes.ok) {
+        return { ok: false, reason: `api_${putRes.status}` };
+      }
+      return { ok: true };
+    }
+
+    async function commitVideoChanges(nextVideos, statusLabel) {
+      allVideos = normalizeVideos(nextVideos);
+      writeCache(allVideos, true);
+      renderKeypad(statusLabel);
+      renderDirList();
+
+      const sync = await syncListeJsonToGithub(allVideos);
+      if (sync.ok) {
+        nowPlayingEl.textContent = `${statusLabel} — ${currentJsonFile} synchronisé sur GitHub.`;
+      } else if (sync.reason === "missing_token") {
+        nowPlayingEl.textContent = `${statusLabel} (local uniquement — ajoutez un token GitHub pour ${currentJsonFile}).`;
+      } else {
+        nowPlayingEl.textContent = `${statusLabel} (échec sync GitHub : ${sync.reason}).`;
+      }
     }
 
     function syncPauseButtons() {
       keypadEl.querySelectorAll(".key-card").forEach((card, i) => {
         const keyBtn = card.querySelector(".key-btn");
         const pauseBtn = card.querySelector(".pause-btn");
+        const video = filteredVideos[i];
         const isCurrent = i === activeVideoIndex;
-        const isPaused = videoEl.paused;
 
         keyBtn.classList.toggle("is-active", isCurrent);
         keyBtn.setAttribute("aria-pressed", String(isCurrent));
 
-        if (isCurrent && !isPaused) {
-          pauseBtn.textContent = "⏸";
-          pauseBtn.title = "Arrêter sur l'image (pause)";
+        if (video && video.type === "youtube") {
+          pauseBtn.textContent = "⏹";
+          pauseBtn.title = "Fermer le rideau (arrêter)";
+          pauseBtn.disabled = !isCurrent;
           pauseBtn.classList.remove("is-paused");
-        } else if (isCurrent && isPaused && !videoEl.ended) {
+          return;
+        }
+
+        pauseBtn.disabled = false;
+        if (isCurrent && !videoEl.paused) {
+          pauseBtn.textContent = "⏸";
+          pauseBtn.title = "Pause / Arrêt sur image";
+          pauseBtn.classList.remove("is-paused");
+        } else if (isCurrent && videoEl.paused && !videoEl.ended) {
           pauseBtn.textContent = "▶";
           pauseBtn.title = "Reprendre la projection";
           pauseBtn.classList.add("is-paused");
         } else {
           pauseBtn.textContent = "⏸";
-          pauseBtn.title = "Arrêter sur l'image (pause)";
+          pauseBtn.title = "Pause / Arrêt sur image";
           pauseBtn.classList.remove("is-paused");
         }
       });
     }
 
-    function stopAndReset() {
+    function stopAndCloseCurtains(message = "Projection terminée.") {
       clearTimeout(switchTimer);
+      videoEl.pause();
+      videoEl.classList.remove("is-visible");
+      youtubeEl.src = "";
+      youtubeEl.classList.remove("is-visible");
       document.body.classList.remove("is-projecting");
+      document.body.classList.remove("curtains-open");
       activeVideoIndex = -1;
       syncPauseButtons();
-      nowPlayingEl.textContent = "Projection terminée.";
+      nowPlayingEl.textContent = message;
     }
 
     function startVideo(video, index) {
       activeVideoIndex = index;
       nowPlayingEl.textContent = `Projection : ${video.file}`;
       document.body.classList.add("is-projecting");
-      document.body.classList.add("has-loaded-frame");
-      videoEl.src = video.url || mediaUrl(video.file);
-      videoEl.play().catch(() => {
-        nowPlayingEl.textContent = `Fichier introuvable ou lecture bloquée : ${video.file}`;
-        document.body.classList.remove("is-projecting");
-      });
+      document.body.classList.add("curtains-open");
+
+      if (video.type === "youtube") {
+        videoEl.pause();
+        videoEl.classList.remove("is-visible");
+        const ytId = extractYoutubeId(video.url);
+        if (!ytId) {
+          stopAndCloseCurtains("URL YouTube invalide.");
+          return;
+        }
+        youtubeEl.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`;
+        youtubeEl.classList.add("is-visible");
+      } else {
+        youtubeEl.src = "";
+        youtubeEl.classList.remove("is-visible");
+        videoEl.src = mediaUrl(video.file);
+        videoEl.classList.add("is-visible");
+        videoEl.play().catch(() => {
+          nowPlayingEl.textContent = `Fichier introuvable ou lecture bloquée : ${video.file}`;
+          document.body.classList.remove("is-projecting");
+        });
+      }
       syncPauseButtons();
     }
 
@@ -597,17 +1119,24 @@
       clearTimeout(switchTimer);
       activeVideoIndex = index;
       syncPauseButtons();
+
+      // Fermeture brève des rideaux si une autre vidéo jouait déjà
+      const wasOpen = document.body.classList.contains("curtains-open");
       videoEl.pause();
+      youtubeEl.src = "";
       document.body.classList.remove("is-projecting");
-      nowPlayingEl.textContent = `Chargement de la bobine : ${video.title}…`;
-      switchTimer = setTimeout(() => startVideo(video, index), 220);
+      document.body.classList.remove("curtains-open");
+      nowPlayingEl.textContent = `Préparation : ${video.title}…`;
+      switchTimer = setTimeout(() => startVideo(video, index), wasOpen ? 450 : 120);
     }
 
-    function pauseAndKeepFrame(index) {
+    function handleSecondaryAction(index) {
       const video = filteredVideos[index];
       if (!video) return;
-      clearTimeout(switchTimer);
-
+      if (video.type === "youtube") {
+        stopAndCloseCurtains(`Projection arrêtée : ${video.file}`);
+        return;
+      }
       if (activeVideoIndex === index && videoEl.src) {
         if (!videoEl.paused) {
           videoEl.pause();
@@ -615,71 +1144,29 @@
           nowPlayingEl.textContent = `Arrêt sur image : ${video.file}`;
         } else {
           document.body.classList.add("is-projecting");
-          document.body.classList.add("has-loaded-frame");
+          document.body.classList.add("curtains-open");
           videoEl.play().catch(() => {});
           nowPlayingEl.textContent = `Projection : ${video.file}`;
         }
         syncPauseButtons();
       } else {
-        activeVideoIndex = index;
-        document.body.classList.remove("is-projecting");
-        document.body.classList.add("has-loaded-frame");
-        videoEl.src = video.url || mediaUrl(video.file);
-        videoEl.currentTime = 0.01;
-        nowPlayingEl.textContent = `Image prête : ${video.file}`;
-        syncPauseButtons();
+        playVideo(index);
       }
     }
 
-    async function loadRepoVideos() {
-      if (window.location.protocol === "file:") {
-        return { videos: FALLBACK_VIDEOS, source: "local" };
-      }
-
-      const branches = ["principal", "main"];
-      for (const repo of REPO_CANDIDATES) {
-        for (const branch of branches) {
-          try {
-            const url = `https://api.github.com/repos/${GITHUB_OWNER}/${encodeURIComponent(repo)}/contents/?ref=${branch}&t=${Date.now()}`;
-            const res = await fetch(url, { cache: "no-store" });
-            if (!res.ok) continue;
-            const items = await res.json();
-            if (!Array.isArray(items)) continue;
-
-            activeRepo = repo;
-            const videos = items
-              .filter((item) => item.type === "file" && VIDEO_EXT.test(item.name))
-              .sort((a, b) => a.name.localeCompare(b.name, "fr"))
-              .map((item, idx) => ({
-                file: item.name,
-                title: formatTitle(item.name),
-                code: buildCode(idx),
-                url: item.download_url || mediaUrl(item.name)
-              }));
-
-            return { videos, source: `${repo} (${branch})` };
-          } catch {}
-        }
-      }
-      return { videos: FALLBACK_VIDEOS, source: "secours" };
-    }
-
-    function renderKeypad() {
-      const normFilter = currentFilter.replace(/^#/, "").trim().toLowerCase();
-      filteredVideos = allVideos.filter((v) => {
-        if (!normFilter) return true;
-        return v.file.toLowerCase().includes(normFilter) || v.title.toLowerCase().includes(normFilter);
-      });
-
+    function renderKeypad(sourceLabel = "") {
+      filteredVideos = allVideos.filter(matchesFilter);
       clearFilterBtn.hidden = !currentFilter.trim();
       emptyEl.hidden = filteredVideos.length > 0;
       keypadEl.innerHTML = "";
       activeVideoIndex = -1;
 
-      if (!filteredVideos.length) {
-        nowPlayingEl.textContent = "Aucune vidéo ne correspond au filtre saisi.";
-      } else {
-        nowPlayingEl.textContent = `Source : ${currentSource} — choisissez une bobine.`;
+      if (sourceLabel) {
+        if (!filteredVideos.length) {
+          nowPlayingEl.textContent = `Aucune vidéo trouvée pour ${currentJsonFile}.`;
+        } else {
+          nowPlayingEl.textContent = `Source : ${sourceLabel} — choisissez une vidéo.`;
+        }
       }
 
       filteredVideos.forEach((video, index) => {
@@ -690,16 +1177,19 @@
         playBtn.type = "button";
         playBtn.className = "key-btn";
         playBtn.setAttribute("aria-pressed", "false");
-        playBtn.innerHTML = `<span class="key-code">${video.code}</span><span class="key-title">${video.title}</span>`;
+        const tagClass = video.type === "youtube" ? "is-yt" : "is-file";
+        const tagText = video.type === "youtube" ? "YT" : "MP4";
+        playBtn.innerHTML =
+          `<span class="key-code">${video.code}</span>` +
+          `<span class="key-source-tag ${tagClass}">${tagText}</span>` +
+          `<span class="key-title">${video.title}</span>`;
         playBtn.addEventListener("click", () => playVideo(index));
 
         const pauseBtn = document.createElement("button");
         pauseBtn.type = "button";
         pauseBtn.className = "pause-btn";
-        pauseBtn.textContent = "⏸";
-        pauseBtn.title = "Arrêter sur l'image (pause)";
-        pauseBtn.setAttribute("aria-label", `Arrêter sur l'image pour ${video.title}`);
-        pauseBtn.addEventListener("click", () => pauseAndKeepFrame(index));
+        pauseBtn.textContent = video.type === "youtube" ? "⏹" : "⏸";
+        pauseBtn.addEventListener("click", () => handleSecondaryAction(index));
 
         card.appendChild(playBtn);
         card.appendChild(pauseBtn);
@@ -709,6 +1199,260 @@
       syncPauseButtons();
     }
 
+    function renderDirList() {
+      const seriesLabel = currentFilter || "toutes les séries";
+      dirSeriesInfo.textContent = `Série active : ${seriesLabel} — Fichier : ${currentJsonFile} (${filteredVideos.length} vidéo(s)).`;
+      dirList.innerHTML = "";
+
+      if (!filteredVideos.length) {
+        dirList.innerHTML = `<p class="modal-note">Aucune vidéo dans cette série.</p>`;
+        return;
+      }
+
+      filteredVideos.forEach((video) => {
+        const row = document.createElement("div");
+        row.className = "dir-item";
+
+        const info = document.createElement("div");
+        info.className = "dir-item-info";
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "dir-item-name";
+        nameSpan.textContent = `${video.type === "youtube" ? "▶ [YouTube]" : "🎞 [Fichier]"} ${video.file}`;
+        info.appendChild(nameSpan);
+
+        if (video.type === "youtube" && video.url) {
+          const sub = document.createElement("span");
+          sub.className = "dir-item-sub";
+          sub.textContent = video.url;
+          info.appendChild(sub);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "dir-item-actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "modal-btn secondary";
+        editBtn.textContent = "Modifier";
+        editBtn.addEventListener("click", async () => {
+          const newName = prompt("Nouveau nom :", video.file);
+          if (!newName || !newName.trim() || newName.trim() === video.file) return;
+          const cleanName = newName.trim();
+
+          if (video.type === "file") {
+            if (!VIDEO_EXT.test(cleanName)) {
+              alert("Le nom doit se terminer par .mp4, .webm, .mov, .m4v ou .ogv");
+              return;
+            }
+            if (localBlobUrls.has(video.file)) {
+              localBlobUrls.set(cleanName, localBlobUrls.get(video.file));
+              localBlobUrls.delete(video.file);
+            }
+          }
+
+          const nextList = allVideos.map((v) =>
+            v.file === video.file
+              ? { ...v, file: cleanName, title: formatTitle(cleanName) }
+              : v
+          );
+          await commitVideoChanges(nextList, "vidéo modifiée");
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "modal-btn danger";
+        delBtn.textContent = "Effacer";
+        delBtn.addEventListener("click", async () => {
+          if (!confirm(`Effacer « ${video.file} » de ${currentJsonFile} ?`)) return;
+          const currentPlaying = filteredVideos[activeVideoIndex];
+          if (currentPlaying && currentPlaying.file === video.file) {
+            stopAndCloseCurtains("Vidéo supprimée.");
+          }
+          const nextList = allVideos.filter((v) => v.file !== video.file);
+          await commitVideoChanges(nextList, "vidéo effacée");
+        });
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+        row.appendChild(info);
+        row.appendChild(actions);
+        dirList.appendChild(row);
+      });
+    }
+
+    async function loadRepoVideos() {
+      if (window.location.protocol === "file:") {
+        const cached = readCache();
+        return { videos: cached && cached.length ? cached : normalizeVideos(FALLBACK_VIDEOS), source: "local" };
+      }
+
+      const cached = readCache();
+      if (cached && cached.length) {
+        return { videos: cached, source: `cache (${currentJsonFile})` };
+      }
+
+      // 1. Lecture directe du JSON dédié à la série (ex: S01-LISTE.JSON)
+      try {
+        const jsonRes = await fetch(`./${encodeURIComponent(currentJsonFile)}?t=${Date.now()}`, { cache: "no-store" });
+        if (jsonRes.ok) {
+          const data = await jsonRes.json();
+          const list = Array.isArray(data) ? data : (Array.isArray(data.files) ? data.files : null);
+          if (list) {
+            const videos = normalizeVideos(list);
+            writeCache(videos);
+            return { videos, source: currentJsonFile };
+          }
+        }
+      } catch {}
+
+      // 2. Secours : scan du dépôt GitHub
+      for (const branch of [GITHUB_BRANCH, "principal", "main"]) {
+        try {
+          const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/?ref=${branch}&t=${Date.now()}`;
+          const res = await fetch(apiUrl, { cache: "no-store" });
+          if (!res.ok) continue;
+          const items = await res.json();
+          if (!Array.isArray(items)) continue;
+          const videoNames = items
+            .filter((item) => item.type === "file" && VIDEO_EXT.test(item.name))
+            .map((item) => item.name);
+          const videos = normalizeVideos(videoNames);
+          writeCache(videos);
+          return { videos, source: `GitHub (${branch})` };
+        } catch {}
+      }
+
+      return { videos: normalizeVideos(FALLBACK_VIDEOS), source: "secours" };
+    }
+
+    async function reloadForCurrentFilter() {
+      currentJsonFile = getJsonFileName(currentFilter);
+      filterBadgeEl.textContent = currentFilter ? `Filtre : ${currentFilter}` : "Filtre : tous";
+      updateJsonFileLabels();
+      const { videos, source } = await loadRepoVideos();
+      allVideos = videos;
+      renderKeypad(source);
+    }
+
+    // Événements Modale Répertoire
+    saveTokenBtn.addEventListener("click", () => {
+      const val = ghTokenInput.value.trim();
+      if (val) {
+        localStorage.setItem(TOKEN_STORAGE_KEY, val);
+        ghTokenInput.value = "";
+      } else {
+        localStorage.removeItem(TOKEN_STORAGE_KEY);
+      }
+      refreshTokenStatus();
+    });
+
+    openDirBtn.addEventListener("click", () => {
+      dirModal.classList.add("is-open");
+      authError.hidden = true;
+      updateJsonFileLabels();
+      if (isUnlocked) {
+        authForm.hidden = true;
+        dirManager.hidden = false;
+        refreshTokenStatus();
+        renderDirList();
+      } else {
+        authForm.hidden = false;
+        dirManager.hidden = true;
+        dirPasswordInput.value = "";
+        setTimeout(() => dirPasswordInput.focus(), 50);
+      }
+    });
+
+    closeDirBtn.addEventListener("click", () => dirModal.classList.remove("is-open"));
+    dirModal.addEventListener("click", (e) => {
+      if (e.target === dirModal) dirModal.classList.remove("is-open");
+    });
+
+    authForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (dirPasswordInput.value.trim() === DIR_PASSWORD) {
+        isUnlocked = true;
+        authError.hidden = true;
+        authForm.hidden = true;
+        dirManager.hidden = false;
+        refreshTokenStatus();
+        renderDirList();
+      } else {
+        authError.hidden = false;
+        dirPasswordInput.select();
+      }
+    });
+
+    fileUpload.addEventListener("change", async () => {
+      const file = fileUpload.files?.[0];
+      if (!file) return;
+      let targetName = file.name.trim();
+      const prefix = currentFilter ? (currentFilter.endsWith("-") ? currentFilter : `${currentFilter}-`) : "";
+      if (prefix && !targetName.startsWith(prefix)) {
+        targetName = `${prefix}${targetName}`;
+      }
+      if (!VIDEO_EXT.test(targetName)) {
+        alert("Format non supporté. Utilisez .mp4, .webm, .mov, .m4v ou .ogv.");
+        fileUpload.value = "";
+        return;
+      }
+      localBlobUrls.set(targetName, URL.createObjectURL(file));
+      const nextList = [...allVideos];
+      if (!nextList.some((v) => v.file === targetName)) {
+        nextList.push({ type: "file", file: targetName, title: formatTitle(targetName) });
+      }
+      fileUpload.value = "";
+      await commitVideoChanges(nextList, "fichier vidéo ajouté");
+    });
+
+    addYtBtn.addEventListener("click", async () => {
+      const rawTitle = ytTitleInput.value.trim();
+      const rawUrl = ytUrlInput.value.trim();
+      const ytId = extractYoutubeId(rawUrl);
+
+      if (!rawTitle) {
+        alert("Veuillez saisir un nom pour cette vidéo YouTube.");
+        ytTitleInput.focus();
+        return;
+      }
+      if (!ytId) {
+        alert("URL YouTube invalide. Collez un lien youtu.be/… ou youtube.com/watch?v=…");
+        ytUrlInput.focus();
+        return;
+      }
+
+      const prefix = currentFilter ? (currentFilter.endsWith("-") ? currentFilter : `${currentFilter}-`) : "";
+      const fileLabel = prefix && !rawTitle.startsWith(prefix) ? `${prefix}${rawTitle}` : rawTitle;
+      const nextList = [...allVideos, {
+        type: "youtube",
+        file: fileLabel,
+        title: formatTitle(fileLabel),
+        url: rawUrl
+      }];
+
+      ytTitleInput.value = "";
+      ytUrlInput.value = "";
+      await commitVideoChanges(nextList, "vidéo YouTube ajoutée");
+    });
+
+    copyJsonBtn.addEventListener("click", async () => {
+      const jsonText = JSON.stringify(serializeForJson(allVideos), null, 2);
+      try {
+        await navigator.clipboard.writeText(jsonText);
+        copyJsonBtn.textContent = `✅ ${currentJsonFile} copié !`;
+        setTimeout(() => { copyJsonBtn.textContent = `📋 Copier ${currentJsonFile}`; }, 2000);
+      } catch {
+        prompt(`Copiez ce contenu dans ${currentJsonFile} :`, jsonText);
+      }
+    });
+
+    resetCacheBtn.addEventListener("click", async () => {
+      localStorage.removeItem(getCacheKey());
+      await reloadForCurrentFilter();
+      renderDirList();
+    });
+
+    // Plein écran
     function enterFullscreen() {
       if (document.fullscreenElement) return;
       if (projectionFrameEl.requestFullscreen) {
@@ -719,29 +1463,8 @@
     }
 
     function exitFullscreen() {
-      if (document.fullscreenElement) {
-        document.exitFullscreen().catch(() => {});
-      }
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     }
-
-    function notifyParentHeight() {
-      const shell = document.querySelector(".lounge-shell");
-      const height = Math.ceil((shell ? shell.getBoundingClientRect().height : document.body.scrollHeight)) + 20;
-      window.parent?.postMessage({ type: "PROJECTOR_HEIGHT", height }, "*");
-    }
-
-    salonStageEl.addEventListener("mousemove", (e) => {
-      const rect = salonStageEl.getBoundingClientRect();
-      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      roomInteriorEl.style.setProperty("--px", `${(nx * 14).toFixed(1)}px`);
-      roomInteriorEl.style.setProperty("--py", `${(ny * 10).toFixed(1)}px`);
-    });
-
-    salonStageEl.addEventListener("mouseleave", () => {
-      roomInteriorEl.style.setProperty("--px", "0px");
-      roomInteriorEl.style.setProperty("--py", "0px");
-    });
 
     document.addEventListener("fullscreenchange", () => {
       const isFs = Boolean(document.fullscreenElement);
@@ -753,50 +1476,46 @@
       if (document.fullscreenElement) exitFullscreen();
       else enterFullscreen();
     });
-
     exitFullscreenBtn.addEventListener("click", exitFullscreen);
 
+    // Filtre dynamique
     filterInputEl.addEventListener("input", (e) => {
       currentFilter = e.target.value;
+      clearTimeout(switchTimer);
+      currentJsonFile = getJsonFileName(currentFilter);
+      filterBadgeEl.textContent = currentFilter ? `Filtre : ${currentFilter}` : "Filtre : tous";
+      updateJsonFileLabels();
       renderKeypad();
-      notifyParentHeight();
     });
+
+    filterInputEl.addEventListener("change", () => reloadForCurrentFilter());
 
     clearFilterBtn.addEventListener("click", () => {
       currentFilter = "";
       filterInputEl.value = "";
-      renderKeypad();
-      notifyParentHeight();
+      reloadForCurrentFilter();
+    });
+
+    videoEl.addEventListener("ended", () => stopAndCloseCurtains("Projection terminée."));
+    videoEl.addEventListener("play", () => {
+      document.body.classList.add("is-projecting");
+      document.body.classList.add("curtains-open");
+      syncPauseButtons();
+    });
+    videoEl.addEventListener("pause", () => {
+      if (!videoEl.ended) {
+        document.body.classList.remove("is-projecting");
+      }
+      syncPauseButtons();
     });
 
     async function init() {
       const params = new URLSearchParams(window.location.search);
       currentFilter = decodeURIComponent(params.get("filtre") || "");
       filterInputEl.value = currentFilter;
-
-      const { videos, source } = await loadRepoVideos();
-      allVideos = videos;
-      currentSource = source;
-      renderKeypad();
-      notifyParentHeight();
+      await reloadForCurrentFilter();
     }
 
-    videoEl.addEventListener("ended", stopAndReset);
-    videoEl.addEventListener("play", () => {
-      document.body.classList.add("is-projecting");
-      document.body.classList.add("has-loaded-frame");
-      syncPauseButtons();
-    });
-    videoEl.addEventListener("pause", () => {
-      if (!videoEl.ended) {
-        document.body.classList.remove("is-projecting");
-        if (activeVideoIndex !== -1 && videoEl.src) {
-          nowPlayingEl.textContent = `Arrêt sur image : ${filteredVideos[activeVideoIndex]?.file || ""}`;
-        }
-      }
-      syncPauseButtons();
-    });
-    window.addEventListener("resize", notifyParentHeight);
     init();
   </script>
 </body>
