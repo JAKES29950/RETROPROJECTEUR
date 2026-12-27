@@ -240,13 +240,13 @@
       display: none;
     }
 
-    .projection-video.is-visible {
-      display: block;
-      object-fit: contain;
-    }
-
+    .projection-video.is-visible,
     .projection-iframe.is-visible {
       display: block;
+    }
+
+    .projection-video.is-visible {
+      object-fit: contain;
     }
 
     /* === RIDEAUX ROUGES DE SCÈNE === */
@@ -279,18 +279,10 @@
       background: linear-gradient(180deg, #ffe08a 0%, #b88425 50%, #ffe08a 100%);
     }
 
-    .curtain-left {
-      left: 0;
-      transform: translateX(0%);
-      border-right: 1px solid #300207;
-    }
+    .curtain-left { left: 0; transform: translateX(0%); border-right: 1px solid #300207; }
     .curtain-left::after { right: 0; }
 
-    .curtain-right {
-      right: 0;
-      transform: translateX(0%);
-      border-left: 1px solid #300207;
-    }
+    .curtain-right { right: 0; transform: translateX(0%); border-left: 1px solid #300207; }
     .curtain-right::after { left: 0; }
 
     body.curtains-open .curtain-left { transform: translateX(-92%); }
@@ -321,10 +313,7 @@
       text-transform: uppercase;
     }
 
-    .screen-overlay span {
-      font-size: 0.88rem;
-      color: #ffe9c4;
-    }
+    .screen-overlay span { font-size: 0.88rem; color: #ffe9c4; }
 
     /* === RANGÉE DE FAUTEUILS CINÉMA === */
     .cinema-seats {
@@ -429,15 +418,8 @@
       text-transform: uppercase;
     }
 
-    .key-source-tag.is-yt {
-      background: #dc2626;
-      color: #fff;
-    }
-
-    .key-source-tag.is-file {
-      background: #2d1c14;
-      color: #ffd37a;
-    }
+    .key-source-tag.is-yt { background: #dc2626; color: #fff; }
+    .key-source-tag.is-file { background: #2d1c14; color: #ffd37a; }
 
     .key-title {
       overflow: hidden;
@@ -457,6 +439,7 @@
       font-weight: 900;
       cursor: pointer;
       box-shadow: 0 3px 0 #0e0607, 0 5px 10px rgba(0, 0, 0, 0.4);
+      transition: transform 0.08s ease, filter 0.15s ease;
     }
 
     .pause-btn:hover:not(:disabled) { filter: brightness(1.18); }
@@ -505,12 +488,7 @@
       margin-bottom: 14px;
     }
 
-    .modal-title {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #2d1c14;
-    }
+    .modal-title { margin: 0; font-size: 1.05rem; font-weight: 800; color: #2d1c14; }
 
     .close-btn {
       border: none;
@@ -523,17 +501,8 @@
       cursor: pointer;
     }
 
-    .auth-box, .form-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .auth-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .auth-box { display: flex; flex-direction: column; gap: 8px; }
+    .auth-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .modal-input {
       flex: 1 1 180px;
@@ -569,12 +538,7 @@
       border-color: #7c1f17;
     }
 
-    .auth-error {
-      color: #b91c1c;
-      font-size: 0.84rem;
-      font-weight: 700;
-      margin: 0;
-    }
+    .auth-error { color: #b91c1c; font-size: 0.84rem; font-weight: 700; margin: 0; }
 
     .section-box {
       background: rgba(255, 255, 255, 0.78);
@@ -590,20 +554,10 @@
     .section-box.is-dashed { border-style: dashed; border-color: #966a4a; }
     .section-box label { font-size: 0.82rem; font-weight: 800; color: #2d1c14; }
 
-    .token-status {
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin: 0;
-      color: #5b3a29;
-    }
+    .token-status { font-size: 0.78rem; font-weight: 700; margin: 0; color: #5b3a29; }
     .token-status.is-ok { color: #166534; }
 
-    .dir-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .dir-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
 
     .dir-item {
       display: flex;
@@ -617,41 +571,13 @@
       border: 1px solid #cbb9a0;
     }
 
-    .dir-item-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      flex: 1 1 220px;
-      min-width: 0;
-    }
-
-    .dir-item-name {
-      font-size: 0.85rem;
-      font-weight: 700;
-      word-break: break-all;
-    }
-
-    .dir-item-sub {
-      font-size: 0.74rem;
-      color: #6b5748;
-      word-break: break-all;
-    }
-
+    .dir-item-info { display: flex; flex-direction: column; gap: 2px; flex: 1 1 220px; min-width: 0; }
+    .dir-item-name { font-size: 0.85rem; font-weight: 700; word-break: break-all; }
+    .dir-item-sub { font-size: 0.74rem; color: #6b5748; word-break: break-all; }
     .dir-item-actions { display: flex; gap: 6px; }
 
-    .modal-note {
-      font-size: 0.76rem;
-      color: #5b3a29;
-      margin: 0 0 10px;
-      line-height: 1.4;
-    }
-
-    .modal-footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .modal-note { font-size: 0.76rem; color: #5b3a29; margin: 0 0 10px; line-height: 1.4; }
+    .modal-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 
     @media (max-width: 640px) {
       .room-interior { grid-template-columns: 16px 1fr 16px; }
@@ -784,6 +710,7 @@
     </div>
   </div>
 
+  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
     const GITHUB_OWNER = "JAKES29950";
     const GITHUB_REPO = "RETROPROJECTEUR";
@@ -798,7 +725,6 @@
       { file: "S01-retro-spot.mp4", title: "Retro spot", type: "file" }
     ];
 
-    // Éléments DOM
     const projectionFrameEl = document.getElementById("projectionFrame");
     const exitFullscreenBtn = document.getElementById("exitFullscreenBtn");
     const keypadEl = document.getElementById("videoKeypad");
@@ -811,7 +737,6 @@
     const videoEl = document.getElementById("videoPlayer");
     const youtubeEl = document.getElementById("youtubePlayer");
 
-    // Modale Répertoire
     const openDirBtn = document.getElementById("openDirBtn");
     const closeDirBtn = document.getElementById("closeDirBtn");
     const dirModal = document.getElementById("dirModal");
@@ -842,7 +767,85 @@
     let isUnlocked = false;
     const localBlobUrls = new Map();
 
-    // Extraction d'ID YouTube depuis n'importe quel format d'URL
+    // État lecteur YouTube (API IFrame)
+    let ytPlayer = null;
+    let ytApiReady = false;
+    let ytPaused = true;
+    let ytPendingAction = null;
+
+    function ensureYoutubeOriginParam() {
+      return window.location.origin && window.location.origin !== "null"
+        ? `&origin=${encodeURIComponent(window.location.origin)}`
+        : "";
+    }
+
+    function mountYoutubePlayer(videoId, autoplay) {
+      if (!ytApiReady || !window.YT || !window.YT.Player) {
+        ytPendingAction = { videoId, autoplay };
+        const origin = ensureYoutubeOriginParam();
+        youtubeEl.src = `https://www.youtube-nocookie.com/embed/${videoId}?enablejsapi=1&autoplay=${autoplay ? 1 : 0}&rel=0${origin}`;
+        return;
+      }
+
+      if (!ytPlayer) {
+        ytPendingAction = { videoId, autoplay };
+        ytPlayer = new window.YT.Player("youtubePlayer", {
+          videoId,
+          playerVars: {
+            autoplay: autoplay ? 1 : 0,
+            rel: 0,
+            playsinline: 1
+          },
+          events: {
+            onReady: (event) => {
+              if (autoplay) event.target.playVideo();
+              else event.target.cueVideoById(videoId);
+              ytPendingAction = null;
+            },
+            onStateChange: (event) => {
+              const state = event.data;
+              if (state === window.YT.PlayerState.PLAYING) {
+                ytPaused = false;
+                document.body.classList.add("is-projecting");
+                document.body.classList.add("curtains-open");
+                if (activeVideoIndex !== -1 && filteredVideos[activeVideoIndex]) {
+                  nowPlayingEl.textContent = `Projection : ${filteredVideos[activeVideoIndex].file}`;
+                }
+                syncPauseButtons();
+              } else if (state === window.YT.PlayerState.PAUSED) {
+                ytPaused = true;
+                document.body.classList.remove("is-projecting");
+                if (activeVideoIndex !== -1 && filteredVideos[activeVideoIndex]) {
+                  nowPlayingEl.textContent = `Arrêt sur image : ${filteredVideos[activeVideoIndex].file}`;
+                }
+                syncPauseButtons();
+              } else if (state === window.YT.PlayerState.ENDED) {
+                stopAndCloseCurtains("Projection terminée.");
+              }
+            }
+          }
+        });
+        return;
+      }
+
+      if (autoplay) {
+        ytPaused = false;
+        ytPlayer.loadVideoById(videoId);
+      } else {
+        ytPaused = true;
+        ytPlayer.cueVideoById(videoId);
+      }
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytApiReady = true;
+      if (ytPendingAction) {
+        const { videoId, autoplay } = ytPendingAction;
+        ytPendingAction = null;
+        mountYoutubePlayer(videoId, autoplay);
+      }
+    };
+
     function extractYoutubeId(url) {
       if (!url) return null;
       const patterns = [
@@ -918,26 +921,15 @@
         .map((item) => {
           if (typeof item === "string") {
             const ytId = extractYoutubeId(item);
-            if (ytId) {
-              return { type: "youtube", file: item, title: `YouTube ${ytId}`, url: item };
-            }
+            if (ytId) return { type: "youtube", file: item, title: `YouTube ${ytId}`, url: item };
             return { type: "file", file: item, title: formatTitle(item) };
           }
           if (item && (item.type === "youtube" || (item.url && extractYoutubeId(item.url)))) {
             const fileLabel = item.file || item.name || item.title || "Vidéo YouTube";
-            return {
-              type: "youtube",
-              file: fileLabel,
-              title: item.title || formatTitle(fileLabel),
-              url: item.url
-            };
+            return { type: "youtube", file: fileLabel, title: item.title || formatTitle(fileLabel), url: item.url };
           }
           const name = (item && (item.file || item.name)) || "";
-          return {
-            type: "file",
-            file: name,
-            title: (item && item.title) || formatTitle(name)
-          };
+          return { type: "file", file: name, title: (item && item.title) || formatTitle(name) };
         })
         .filter((v) => v.type === "youtube" || VIDEO_EXT.test(v.file))
         .sort((a, b) => a.file.localeCompare(b.file, "fr"))
@@ -969,11 +961,7 @@
 
     function writeCache(videos, manual = false) {
       try {
-        localStorage.setItem(getCacheKey(), JSON.stringify({
-          timestamp: Date.now(),
-          manual,
-          videos
-        }));
+        localStorage.setItem(getCacheKey(), JSON.stringify({ timestamp: Date.now(), manual, videos }));
       } catch {}
     }
 
@@ -990,14 +978,8 @@
 
       let sha = undefined;
       try {
-        const existingRes = await fetch(`${endpoint}?ref=${encodeURIComponent(GITHUB_BRANCH)}`, {
-          headers,
-          cache: "no-store"
-        });
-        if (existingRes.ok) {
-          const existingData = await existingRes.json();
-          sha = existingData.sha;
-        }
+        const existingRes = await fetch(`${endpoint}?ref=${encodeURIComponent(GITHUB_BRANCH)}`, { headers, cache: "no-store" });
+        if (existingRes.ok) sha = (await existingRes.json()).sha;
       } catch {}
 
       const jsonContent = JSON.stringify(serializeForJson(videosList), null, 2) + "\n";
@@ -1014,10 +996,7 @@
         })
       });
 
-      if (!putRes.ok) {
-        return { ok: false, reason: `api_${putRes.status}` };
-      }
-      return { ok: true };
+      return putRes.ok ? { ok: true } : { ok: false, reason: `api_${putRes.status}` };
     }
 
     async function commitVideoChanges(nextVideos, statusLabel) {
@@ -1027,13 +1006,9 @@
       renderDirList();
 
       const sync = await syncListeJsonToGithub(allVideos);
-      if (sync.ok) {
-        nowPlayingEl.textContent = `${statusLabel} — ${currentJsonFile} synchronisé sur GitHub.`;
-      } else if (sync.reason === "missing_token") {
-        nowPlayingEl.textContent = `${statusLabel} (local uniquement — ajoutez un token GitHub pour ${currentJsonFile}).`;
-      } else {
-        nowPlayingEl.textContent = `${statusLabel} (échec sync GitHub : ${sync.reason}).`;
-      }
+      if (sync.ok) nowPlayingEl.textContent = `${statusLabel} — ${currentJsonFile} synchronisé sur GitHub.`;
+      else if (sync.reason === "missing_token") nowPlayingEl.textContent = `${statusLabel} (local uniquement — ajoutez un token GitHub pour ${currentJsonFile}).`;
+      else nowPlayingEl.textContent = `${statusLabel} (échec sync GitHub : ${sync.reason}).`;
     }
 
     function syncPauseButtons() {
@@ -1046,26 +1021,21 @@
         keyBtn.classList.toggle("is-active", isCurrent);
         keyBtn.setAttribute("aria-pressed", String(isCurrent));
 
-        if (video && video.type === "youtube") {
-          pauseBtn.textContent = "⏹";
-          pauseBtn.title = "Fermer le rideau (arrêter)";
-          pauseBtn.disabled = !isCurrent;
-          pauseBtn.classList.remove("is-paused");
-          return;
-        }
+        const isPaused = video?.type === "youtube" ? ytPaused : videoEl.paused;
+        const isEnded = video?.type === "youtube" ? false : videoEl.ended;
 
         pauseBtn.disabled = false;
-        if (isCurrent && !videoEl.paused) {
+        if (isCurrent && !isPaused) {
           pauseBtn.textContent = "⏸";
-          pauseBtn.title = "Pause / Arrêt sur image";
+          pauseBtn.title = "Arrêter sur l'image (pause)";
           pauseBtn.classList.remove("is-paused");
-        } else if (isCurrent && videoEl.paused && !videoEl.ended) {
+        } else if (isCurrent && isPaused && !isEnded) {
           pauseBtn.textContent = "▶";
           pauseBtn.title = "Reprendre la projection";
           pauseBtn.classList.add("is-paused");
         } else {
           pauseBtn.textContent = "⏸";
-          pauseBtn.title = "Pause / Arrêt sur image";
+          pauseBtn.title = "Arrêter sur l'image (pause)";
           pauseBtn.classList.remove("is-paused");
         }
       });
@@ -1075,8 +1045,10 @@
       clearTimeout(switchTimer);
       videoEl.pause();
       videoEl.classList.remove("is-visible");
+      if (ytPlayer && ytPlayer.stopVideo) ytPlayer.stopVideo();
       youtubeEl.src = "";
       youtubeEl.classList.remove("is-visible");
+      ytPaused = true;
       document.body.classList.remove("is-projecting");
       document.body.classList.remove("curtains-open");
       activeVideoIndex = -1;
@@ -1084,10 +1056,8 @@
       nowPlayingEl.textContent = message;
     }
 
-    function startVideo(video, index) {
+    function startVideo(video, index, autoplay = true) {
       activeVideoIndex = index;
-      nowPlayingEl.textContent = `Projection : ${video.file}`;
-      document.body.classList.add("is-projecting");
       document.body.classList.add("curtains-open");
 
       if (video.type === "youtube") {
@@ -1098,17 +1068,27 @@
           stopAndCloseCurtains("URL YouTube invalide.");
           return;
         }
-        youtubeEl.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`;
         youtubeEl.classList.add("is-visible");
+        document.body.classList.toggle("is-projecting", autoplay);
+        nowPlayingEl.textContent = autoplay ? `Projection : ${video.file}` : `Image prête : ${video.file}`;
+        mountYoutubePlayer(ytId, autoplay);
       } else {
-        youtubeEl.src = "";
+        if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
         youtubeEl.classList.remove("is-visible");
         videoEl.src = mediaUrl(video.file);
         videoEl.classList.add("is-visible");
-        videoEl.play().catch(() => {
-          nowPlayingEl.textContent = `Fichier introuvable ou lecture bloquée : ${video.file}`;
+        if (autoplay) {
+          document.body.classList.add("is-projecting");
+          nowPlayingEl.textContent = `Projection : ${video.file}`;
+          videoEl.play().catch(() => {
+            nowPlayingEl.textContent = `Fichier introuvable ou lecture bloquée : ${video.file}`;
+            document.body.classList.remove("is-projecting");
+          });
+        } else {
           document.body.classList.remove("is-projecting");
-        });
+          videoEl.currentTime = 0.01;
+          nowPlayingEl.textContent = `Image prête : ${video.file}`;
+        }
       }
       syncPauseButtons();
     }
@@ -1120,23 +1100,44 @@
       activeVideoIndex = index;
       syncPauseButtons();
 
-      // Fermeture brève des rideaux si une autre vidéo jouait déjà
       const wasOpen = document.body.classList.contains("curtains-open");
       videoEl.pause();
-      youtubeEl.src = "";
+      if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
       document.body.classList.remove("is-projecting");
       document.body.classList.remove("curtains-open");
       nowPlayingEl.textContent = `Préparation : ${video.title}…`;
-      switchTimer = setTimeout(() => startVideo(video, index), wasOpen ? 450 : 120);
+      switchTimer = setTimeout(() => startVideo(video, index, true), wasOpen ? 450 : 120);
     }
 
-    function handleSecondaryAction(index) {
+    function pauseAndKeepFrame(index) {
       const video = filteredVideos[index];
       if (!video) return;
+      clearTimeout(switchTimer);
+
       if (video.type === "youtube") {
-        stopAndCloseCurtains(`Projection arrêtée : ${video.file}`);
+        const ytId = extractYoutubeId(video.url);
+        if (!ytId) return;
+
+        if (activeVideoIndex === index && youtubeEl.classList.contains("is-visible")) {
+          if (!ytPaused && ytPlayer && ytPlayer.pauseVideo) {
+            ytPlayer.pauseVideo();
+            ytPaused = true;
+            document.body.classList.remove("is-projecting");
+            nowPlayingEl.textContent = `Arrêt sur image : ${video.file}`;
+          } else if (ytPlayer && ytPlayer.playVideo) {
+            ytPlayer.playVideo();
+            ytPaused = false;
+            document.body.classList.add("is-projecting");
+            document.body.classList.add("curtains-open");
+            nowPlayingEl.textContent = `Projection : ${video.file}`;
+          }
+          syncPauseButtons();
+        } else {
+          startVideo(video, index, false);
+        }
         return;
       }
+
       if (activeVideoIndex === index && videoEl.src) {
         if (!videoEl.paused) {
           videoEl.pause();
@@ -1150,7 +1151,7 @@
         }
         syncPauseButtons();
       } else {
-        playVideo(index);
+        startVideo(video, index, false);
       }
     }
 
@@ -1162,11 +1163,9 @@
       activeVideoIndex = -1;
 
       if (sourceLabel) {
-        if (!filteredVideos.length) {
-          nowPlayingEl.textContent = `Aucune vidéo trouvée pour ${currentJsonFile}.`;
-        } else {
-          nowPlayingEl.textContent = `Source : ${sourceLabel} — choisissez une vidéo.`;
-        }
+        nowPlayingEl.textContent = filteredVideos.length
+          ? `Source : ${sourceLabel} — choisissez une vidéo.`
+          : `Aucune vidéo trouvée pour ${currentJsonFile}.`;
       }
 
       filteredVideos.forEach((video, index) => {
@@ -1188,8 +1187,10 @@
         const pauseBtn = document.createElement("button");
         pauseBtn.type = "button";
         pauseBtn.className = "pause-btn";
-        pauseBtn.textContent = video.type === "youtube" ? "⏹" : "⏸";
-        pauseBtn.addEventListener("click", () => handleSecondaryAction(index));
+        pauseBtn.textContent = "⏸";
+        pauseBtn.title = "Arrêter sur l'image (pause)";
+        pauseBtn.setAttribute("aria-label", `Pause / reprise pour ${video.title}`);
+        pauseBtn.addEventListener("click", () => pauseAndKeepFrame(index));
 
         card.appendChild(playBtn);
         card.appendChild(pauseBtn);
@@ -1251,9 +1252,7 @@
           }
 
           const nextList = allVideos.map((v) =>
-            v.file === video.file
-              ? { ...v, file: cleanName, title: formatTitle(cleanName) }
-              : v
+            v.file === video.file ? { ...v, file: cleanName, title: formatTitle(cleanName) } : v
           );
           await commitVideoChanges(nextList, "vidéo modifiée");
         });
@@ -1265,9 +1264,7 @@
         delBtn.addEventListener("click", async () => {
           if (!confirm(`Effacer « ${video.file} » de ${currentJsonFile} ?`)) return;
           const currentPlaying = filteredVideos[activeVideoIndex];
-          if (currentPlaying && currentPlaying.file === video.file) {
-            stopAndCloseCurtains("Vidéo supprimée.");
-          }
+          if (currentPlaying && currentPlaying.file === video.file) stopAndCloseCurtains("Vidéo supprimée.");
           const nextList = allVideos.filter((v) => v.file !== video.file);
           await commitVideoChanges(nextList, "vidéo effacée");
         });
@@ -1287,11 +1284,8 @@
       }
 
       const cached = readCache();
-      if (cached && cached.length) {
-        return { videos: cached, source: `cache (${currentJsonFile})` };
-      }
+      if (cached && cached.length) return { videos: cached, source: `cache (${currentJsonFile})` };
 
-      // 1. Lecture directe du JSON dédié à la série (ex: S01-LISTE.JSON)
       try {
         const jsonRes = await fetch(`./${encodeURIComponent(currentJsonFile)}?t=${Date.now()}`, { cache: "no-store" });
         if (jsonRes.ok) {
@@ -1305,7 +1299,6 @@
         }
       } catch {}
 
-      // 2. Secours : scan du dépôt GitHub
       for (const branch of [GITHUB_BRANCH, "principal", "main"]) {
         try {
           const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/?ref=${branch}&t=${Date.now()}`;
@@ -1313,9 +1306,7 @@
           if (!res.ok) continue;
           const items = await res.json();
           if (!Array.isArray(items)) continue;
-          const videoNames = items
-            .filter((item) => item.type === "file" && VIDEO_EXT.test(item.name))
-            .map((item) => item.name);
+          const videoNames = items.filter((item) => item.type === "file" && VIDEO_EXT.test(item.name)).map((item) => item.name);
           const videos = normalizeVideos(videoNames);
           writeCache(videos);
           return { videos, source: `GitHub (${branch})` };
@@ -1334,15 +1325,10 @@
       renderKeypad(source);
     }
 
-    // Événements Modale Répertoire
     saveTokenBtn.addEventListener("click", () => {
       const val = ghTokenInput.value.trim();
-      if (val) {
-        localStorage.setItem(TOKEN_STORAGE_KEY, val);
-        ghTokenInput.value = "";
-      } else {
-        localStorage.removeItem(TOKEN_STORAGE_KEY);
-      }
+      if (val) { localStorage.setItem(TOKEN_STORAGE_KEY, val); ghTokenInput.value = ""; }
+      else localStorage.removeItem(TOKEN_STORAGE_KEY);
       refreshTokenStatus();
     });
 
@@ -1364,9 +1350,7 @@
     });
 
     closeDirBtn.addEventListener("click", () => dirModal.classList.remove("is-open"));
-    dirModal.addEventListener("click", (e) => {
-      if (e.target === dirModal) dirModal.classList.remove("is-open");
-    });
+    dirModal.addEventListener("click", (e) => { if (e.target === dirModal) dirModal.classList.remove("is-open"); });
 
     authForm.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -1388,9 +1372,7 @@
       if (!file) return;
       let targetName = file.name.trim();
       const prefix = currentFilter ? (currentFilter.endsWith("-") ? currentFilter : `${currentFilter}-`) : "";
-      if (prefix && !targetName.startsWith(prefix)) {
-        targetName = `${prefix}${targetName}`;
-      }
+      if (prefix && !targetName.startsWith(prefix)) targetName = `${prefix}${targetName}`;
       if (!VIDEO_EXT.test(targetName)) {
         alert("Format non supporté. Utilisez .mp4, .webm, .mov, .m4v ou .ogv.");
         fileUpload.value = "";
@@ -1410,25 +1392,12 @@
       const rawUrl = ytUrlInput.value.trim();
       const ytId = extractYoutubeId(rawUrl);
 
-      if (!rawTitle) {
-        alert("Veuillez saisir un nom pour cette vidéo YouTube.");
-        ytTitleInput.focus();
-        return;
-      }
-      if (!ytId) {
-        alert("URL YouTube invalide. Collez un lien youtu.be/… ou youtube.com/watch?v=…");
-        ytUrlInput.focus();
-        return;
-      }
+      if (!rawTitle) { alert("Veuillez saisir un nom pour cette vidéo YouTube."); ytTitleInput.focus(); return; }
+      if (!ytId) { alert("URL YouTube invalide. Collez un lien youtu.be/… ou youtube.com/watch?v=…"); ytUrlInput.focus(); return; }
 
       const prefix = currentFilter ? (currentFilter.endsWith("-") ? currentFilter : `${currentFilter}-`) : "";
       const fileLabel = prefix && !rawTitle.startsWith(prefix) ? `${prefix}${rawTitle}` : rawTitle;
-      const nextList = [...allVideos, {
-        type: "youtube",
-        file: fileLabel,
-        title: formatTitle(fileLabel),
-        url: rawUrl
-      }];
+      const nextList = [...allVideos, { type: "youtube", file: fileLabel, title: formatTitle(fileLabel), url: rawUrl }];
 
       ytTitleInput.value = "";
       ytUrlInput.value = "";
@@ -1452,14 +1421,10 @@
       renderDirList();
     });
 
-    // Plein écran
     function enterFullscreen() {
       if (document.fullscreenElement) return;
-      if (projectionFrameEl.requestFullscreen) {
-        projectionFrameEl.requestFullscreen().catch(() => {});
-      } else if (videoEl.webkitEnterFullscreen) {
-        videoEl.webkitEnterFullscreen();
-      }
+      if (projectionFrameEl.requestFullscreen) projectionFrameEl.requestFullscreen().catch(() => {});
+      else if (videoEl.webkitEnterFullscreen) videoEl.webkitEnterFullscreen();
     }
 
     function exitFullscreen() {
@@ -1478,7 +1443,6 @@
     });
     exitFullscreenBtn.addEventListener("click", exitFullscreen);
 
-    // Filtre dynamique
     filterInputEl.addEventListener("input", (e) => {
       currentFilter = e.target.value;
       clearTimeout(switchTimer);
@@ -1489,12 +1453,7 @@
     });
 
     filterInputEl.addEventListener("change", () => reloadForCurrentFilter());
-
-    clearFilterBtn.addEventListener("click", () => {
-      currentFilter = "";
-      filterInputEl.value = "";
-      reloadForCurrentFilter();
-    });
+    clearFilterBtn.addEventListener("click", () => { currentFilter = ""; filterInputEl.value = ""; reloadForCurrentFilter(); });
 
     videoEl.addEventListener("ended", () => stopAndCloseCurtains("Projection terminée."));
     videoEl.addEventListener("play", () => {
@@ -1503,9 +1462,7 @@
       syncPauseButtons();
     });
     videoEl.addEventListener("pause", () => {
-      if (!videoEl.ended) {
-        document.body.classList.remove("is-projecting");
-      }
+      if (!videoEl.ended) document.body.classList.remove("is-projecting");
       syncPauseButtons();
     });
 
