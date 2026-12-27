@@ -1,0 +1,14 @@
+﻿{
+  "files": [
+    "S01-BAROUDEURS.mp4",
+    "S01-CROATIE.mp4",
+    "S01-MILIZAC.mp4",
+    "S01-TIRAGE.mp4",
+    {
+      "type": "youtube",
+      "file": "S01-VIENNE",
+      "title": "VIENNE",
+      "url": "https://youtu.be/zVt8jTgFNnE"
+    }
+  ]
+}
