@@ -526,6 +526,7 @@
       cursor: pointer;
     }
 
+    .modal-btn:disabled { opacity: 0.65; cursor: wait; }
     .modal-btn.secondary { background: linear-gradient(180deg, #fffaf0 0%, #dfd3be 100%); }
     .modal-btn.yt-btn {
       background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
@@ -1277,28 +1278,35 @@
       });
     }
 
-    async function loadRepoVideos() {
+    async function loadRepoVideos(forceNetwork = false) {
       if (window.location.protocol === "file:") {
         const cached = readCache();
         return { videos: cached && cached.length ? cached : normalizeVideos(FALLBACK_VIDEOS), source: "local" };
       }
 
-      const cached = readCache();
-      if (cached && cached.length) return { videos: cached, source: `cache (${currentJsonFile})` };
+      if (!forceNetwork) {
+        const cached = readCache();
+        if (cached && cached.length) return { videos: cached, source: `cache (${currentJsonFile})` };
+      }
 
+      // 1. Lecture directe du JSON dédié avec anti-cache strict (utile sur mobile)
       try {
-        const jsonRes = await fetch(`./${encodeURIComponent(currentJsonFile)}?t=${Date.now()}`, { cache: "no-store" });
+        const jsonRes = await fetch(
+          `./${encodeURIComponent(currentJsonFile)}?v=${Date.now()}`,
+          { cache: "reload" }
+        );
         if (jsonRes.ok) {
           const data = await jsonRes.json();
           const list = Array.isArray(data) ? data : (Array.isArray(data.files) ? data.files : null);
           if (list) {
             const videos = normalizeVideos(list);
             writeCache(videos);
-            return { videos, source: currentJsonFile };
+            return { videos, source: `${currentJsonFile} (réseau)` };
           }
         }
       } catch {}
 
+      // 2. Secours : API GitHub Contents
       for (const branch of [GITHUB_BRANCH, "principal", "main"]) {
         try {
           const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/?ref=${branch}&t=${Date.now()}`;
@@ -1309,18 +1317,18 @@
           const videoNames = items.filter((item) => item.type === "file" && VIDEO_EXT.test(item.name)).map((item) => item.name);
           const videos = normalizeVideos(videoNames);
           writeCache(videos);
-          return { videos, source: `GitHub (${branch})` };
+          return { videos, source: `GitHub API (${branch})` };
         } catch {}
       }
 
-      return { videos: normalizeVideos(FALLBACK_VIDEOS), source: "secours" };
+      return { videos: normalizeVideos(FALLBACK_VIDEOS), source: "secours (hors ligne ou quota API)" };
     }
 
-    async function reloadForCurrentFilter() {
+    async function reloadForCurrentFilter(forceNetwork = false) {
       currentJsonFile = getJsonFileName(currentFilter);
       filterBadgeEl.textContent = currentFilter ? `Filtre : ${currentFilter}` : "Filtre : tous";
       updateJsonFileLabels();
-      const { videos, source } = await loadRepoVideos();
+      const { videos, source } = await loadRepoVideos(forceNetwork);
       allVideos = videos;
       renderKeypad(source);
     }
@@ -1416,9 +1424,20 @@
     });
 
     resetCacheBtn.addEventListener("click", async () => {
-      localStorage.removeItem(getCacheKey());
-      await reloadForCurrentFilter();
-      renderDirList();
+      const prevText = resetCacheBtn.textContent;
+      resetCacheBtn.disabled = true;
+      resetCacheBtn.textContent = "⏳ Rechargement…";
+      try {
+        localStorage.removeItem(getCacheKey());
+        await reloadForCurrentFilter(true);
+        renderDirList();
+        resetCacheBtn.textContent = "✅ Rechargé";
+      } finally {
+        setTimeout(() => {
+          resetCacheBtn.disabled = false;
+          resetCacheBtn.textContent = prevText;
+        }, 1500);
+      }
     });
 
     function enterFullscreen() {
@@ -1452,8 +1471,8 @@
       renderKeypad();
     });
 
-    filterInputEl.addEventListener("change", () => reloadForCurrentFilter());
-    clearFilterBtn.addEventListener("click", () => { currentFilter = ""; filterInputEl.value = ""; reloadForCurrentFilter(); });
+    filterInputEl.addEventListener("change", () => reloadForCurrentFilter(false));
+    clearFilterBtn.addEventListener("click", () => { currentFilter = ""; filterInputEl.value = ""; reloadForCurrentFilter(false); });
 
     videoEl.addEventListener("ended", () => stopAndCloseCurtains("Projection terminée."));
     videoEl.addEventListener("play", () => {
@@ -1470,7 +1489,7 @@
       const params = new URLSearchParams(window.location.search);
       currentFilter = decodeURIComponent(params.get("filtre") || "");
       filterInputEl.value = currentFilter;
-      await reloadForCurrentFilter();
+      await reloadForCurrentFilter(false);
     }
 
     init();
