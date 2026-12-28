@@ -65,6 +65,12 @@
     },
     {
       "type": "youtube",
+      "file": "S01-PARIS",
+      "title": "PARIS",
+      "url": "https://youtu.be/In3AzkC23Zc"
+    },
+    {
+      "type": "youtube",
       "file": "S01-PORTUGAL",
       "title": "PORTUGAL",
       "url": "https://youtu.be/9II-Qjh1Cc0"
