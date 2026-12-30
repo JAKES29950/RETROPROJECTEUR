@@ -1,0 +1,106 @@
+﻿{
+  "files": [
+    {
+      "type": "youtube",
+      "file": "USC-J01",
+      "title": "USC-ORLEANS",
+      "url": "https://www.youtube.com/watch?v=iJYHTzZeE6g"
+    },
+    {
+      "type": "youtube",
+      "file": "USC-J02",
+      "title": "QUEVILLY - USC",
+      "url": "https://www.youtube.com/watch?v=JUrQt0nYR4w"
+    },
+    {
+      "type": "youtube",
+      "file": "USC-J03",
+      "title": "USC-VILLEFRANCHE",
+      "url": "https://www.youtube.com/watch?v=_aXQ_39Sy4I"
+    },
+    {
+      "type": "youtube",
+      "file": "USC-J04",
+      "title": "VALENCIENNES-USC",
+      "url": "https://www.youtube.com/watch?v=8QwGV-qziJQ"
+    },
+    {
+      "type": "youtube",
+      "file": "USC-J05",
+      "title": "USC-THIONVILLE",
+      "url": "https://www.youtube.com/watch?v=vXun44EtF50"
+    },
+    {
+      "type": "youtube",
+      "file": "USC-J06",
+      "title": "AUBAGNE-USC",
+      "url": "https://www.youtube.com/watch?v=FzzPTVBl6o0"
+    },
+    {
+      "type": "youtube",
+      "file": "USC-J07",
+      "title": "USC-CAEN",
+      "url": "https://www.youtube.com/watch?v=Wz0LKoVgDg4"
+    },
+    {
+      "type": "youtube",
+      "file": "USC-J08",
+      "title": "FPBB01-USC",
+      "url": "https://www.youtube.com/watch?v=UXulHcEYOAA"
+    },
+    {
+      "type": "youtube",
+      "file": "USC-J09",
+      "title": "USC-PARIS13",
+      "url": 
+“https://www.youtube.com/watch?v=j51v-gPczvo”
+    {
+      "type": "youtube",
+      "file": "USC-J10",
+      "title": "USC-BASTIA",
+      "url": "https://www.youtube.com/watch?v=8wUbIQJQOPc"
+    },
+    {
+      "type": "youtube",
+      "file": "USC-J11",
+      "title": "ROUEN-USC",
+      "url": "https://www.youtube.com/watch?v=EZW81RTMVrQ"
+    },
+    {
+      "type": "youtube",
+      "file": "USC-J12",
+      "title": "USC-FLEURY",
+      "url": "https://www.youtube.com/watch?v=yqBzKxh8CIA"
+    },
+    {
+      "type": "youtube",
+      "file": "USC-J13",
+      "title": "LAROCHE-USC",
+      "url": "https://www.youtube.com/watch?v=1ovzUQwhg5U"
+    },
+    {
+      "type": "youtube",
+      "file": "USC-J14",
+      "title": "USC-LEPUY",
+      "url": "https://www.youtube.com/watch?v=2x5XfO4JPZs"
+    },
+    {
+      "type": "youtube",
+      "file": "USC-J15",
+      "title": "VERSAILLES-USC",
+      "url": "https://www.youtube.com/watch?v=IFXgYjl2QUI"
+    },
+    {
+      "type": "youtube",
+      "file": "USC-J16",
+      "title": "CANNES-USC",
+      "url": "https://youtu.be/sTZeMr_35Ao"
+    },
+    {
+      "type": "youtube",
+      "file": "USC,-J17",
+      "title": "VIENNE",
+      "url": "https://youtu.be/zVt8jTgFNnE"
+    }
+  ]
+}
