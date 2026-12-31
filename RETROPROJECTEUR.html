@@ -785,7 +785,7 @@
 
     function mountYoutubePlayer(videoId, autoplay) {
       const origin = ensureYoutubeOriginParam();
-      youtubeEl.src = `https://www.youtube.com/embed/${videoId}?enablejsapi=1&autoplay=${autoplay ? 1 : 0}&rel=0&playsinline=1${origin}`;
+      youtubeEl.src = `https://www.youtube.com/embed/${videoId}?autoplay=${autoplay ? 1 : 0}&enablejsapi=1&rel=0&playsinline=1${origin}`;
       ytPaused = !autoplay;
     }
 
@@ -1259,7 +1259,7 @@
 
       for (const branch of [GITHUB_BRANCH, "principal", "main"]) {
         try {
-          const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/?ref=${branch}&t=${Date.now()}`;
+          const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/?ref=${encodeURIComponent(branch)}&v=${Date.now()}`;
           const res = await fetch(apiUrl, { cache: "no-store" });
           if (!res.ok) continue;
           const items = await res.json();
