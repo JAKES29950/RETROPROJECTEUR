@@ -1,4 +1,4 @@
-﻿{
+{
   "files": [
     {
       "type": "youtube",
@@ -52,8 +52,7 @@
       "type": "youtube",
       "file": "USC-J09",
       "title": "USC-PARIS13",
-      "url": 
-      “https://www.youtube.com/watch?v=j51v-gPczvo”
+      "url": "https://www.youtube.com/watch?v=j51v-gPczvo"
     },
     {
       "type": "youtube",
@@ -99,7 +98,7 @@
     },
     {
       "type": "youtube",
-      "file": "USC,-J17",
+      "file": "USC-J17",
       "title": "VIENNE",
       "url": "https://youtu.be/zVt8jTgFNnE"
     }
